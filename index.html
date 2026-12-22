@@ -183,11 +183,13 @@ main{position:relative;isolation:isolate}
 footer{background:linear-gradient(135deg,#2e0f4f,#4a1f73 55%,#7b3fa3);color:#dbe1ff;padding:30px 0;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer b{color:#fff}
+footer .cr{flex-basis:100%;font-size:12.5px;color:#d9c8ee}footer .cr a{color:#fff}
 </style>
 <footer>
  <div class="wrap">
   <img src="moe.png" alt="شعار وزارة التعليم" style="height:44px;width:auto"><span><b>من الفكرة إلى الأثر</b> · المبادرات النوعية للفصل الدراسي الأول 1448هـ</span>
   <span>إعداد ومتابعة: وكيلة الشؤون التعليمية جميلة أحمد مسعود الفيفي · مديرة المدرسة: فاطمة علي مهدي</span>
+  <span class="cr">الموسيقى الهادئة: «Home» للموسيقي Tanner Helland (<a href="https://tannerhelland.com/music/" target="_blank" rel="noopener">tannerhelland.com</a>)، برخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">CC BY 4.0</a>، مع ضبط مستوى الصوت ووصل نهاية المقطع ببدايته.</span>
  </div>
 </footer>
 
@@ -301,8 +303,8 @@ $('iosX').addEventListener('click',()=>{$('ios').hidden=true});
 .snd .w{opacity:.35}.snd[aria-pressed=true] .w{opacity:1}
 @media(max-width:600px){.snd{width:52px;height:52px;padding:0;justify-content:center}.snd span{display:none}}
 </style>
-<button class="snd" id="snd" type="button" aria-pressed="false" title="نغمة بيانو هادئة مع مطر خفيف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت هادئ</span></button>
-<audio id="amb" src="ambient.mp3" loop preload="none"></audio>
+<button class="snd" id="snd" type="button" aria-pressed="false" title="موسيقى هادئة: «Home» – Tanner Helland"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت هادئ</span></button>
+<audio id="amb" src="calm-home.mp3" loop preload="none"></audio>
 <script>
 {
 const a=document.getElementById('amb'),b=document.getElementById('snd'),L=document.getElementById('sndL');
