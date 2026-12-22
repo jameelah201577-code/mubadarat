@@ -1,5 +1,5 @@
 // يحفظ صفحات الموقع بعد فتحها لتعمل عند ضعف الاتصال، ويجلب الأحدث دائمًا عند توفر الإنترنت
-const C = 'mubadarat-v3';
+const C = 'mubadarat-v4';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './moe.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -10,9 +10,10 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const r = e.request;
-  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.headers.has('range') || r.url.endsWith('.mp4')) return;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin || r.headers.has('range') || /\.(mp4|mp3)$/.test(new URL(r.url).pathname)) return;
+  const net = (r.mode === 'navigate' || /\.html?$|\/$/.test(new URL(r.url).pathname)) ? fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(r);
   e.respondWith(
-    fetch(r).then(res => {
+    net.then(res => {
       if (res.ok) { const cp = res.clone(); caches.open(C).then(c => c.put(r, cp)); }
       return res;
     }).catch(() => caches.match(r).then(m => m || caches.match('./index.html')))

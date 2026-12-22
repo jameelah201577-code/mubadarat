@@ -189,7 +189,7 @@ footer .cr{flex-basis:100%;font-size:12.5px;color:#d9c8ee}footer .cr a{color:#ff
  <div class="wrap">
   <img src="moe.png" alt="شعار وزارة التعليم" style="height:44px;width:auto"><span><b>من الفكرة إلى الأثر</b> · المبادرات النوعية للفصل الدراسي الأول 1448هـ</span>
   <span>إعداد ومتابعة: وكيلة الشؤون التعليمية جميلة أحمد مسعود الفيفي · مديرة المدرسة: فاطمة علي مهدي</span>
-  <span class="cr">الموسيقى الهادئة: «Home» للموسيقي Tanner Helland (<a href="https://tannerhelland.com/music/" target="_blank" rel="noopener">tannerhelland.com</a>)، برخصة <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank" rel="noopener">CC BY 4.0</a>، مع ضبط مستوى الصوت ووصل نهاية المقطع ببدايته.</span>
+  <span class="cr">الموسيقى الهادئة: <span dir="ltr">‘First Snow’ &amp; ‘Adrift Among Infinite Stars’ by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></span> (مع ضبط مستوى الصوت وتلاشٍ لطيف في البداية والنهاية)</span>
  </div>
 </footer>
 
@@ -303,8 +303,8 @@ $('iosX').addEventListener('click',()=>{$('ios').hidden=true});
 .snd .w{opacity:.35}.snd[aria-pressed=true] .w{opacity:1}
 @media(max-width:600px){.snd{width:52px;height:52px;padding:0;justify-content:center}.snd span{display:none}}
 </style>
-<button class="snd" id="snd" type="button" aria-pressed="false" title="موسيقى هادئة: «Home» – Tanner Helland"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت هادئ</span></button>
-<audio id="amb" src="calm-home.mp3" loop preload="none"></audio>
+<button class="snd" id="snd" type="button" aria-pressed="false" title="موسيقى هادئة: Scott Buckley"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت هادئ</span></button>
+<audio id="amb" src="calm-first-snow.mp3" preload="none" data-list="calm-first-snow.mp3 calm-adrift.mp3"></audio>
 <script>
 {
 const a=document.getElementById('amb'),b=document.getElementById('snd'),L=document.getElementById('sndL');
@@ -312,6 +312,8 @@ let on=false,held=false,ramp=null;
 const show=()=>{b.setAttribute('aria-pressed',on);L.textContent=on?'إيقاف الصوت':'صوت هادئ'};
 const fadeIn=()=>{clearInterval(ramp);let v=0;try{a.volume=0}catch(e){};ramp=setInterval(()=>{v=Math.min(0.9,v+0.05);try{a.volume=v}catch(e){};if(v>=0.9)clearInterval(ramp)},70)};
 const play=()=>a.play().then(fadeIn).catch(()=>{on=false;show()});
+const T=(a.dataset.list||'').split(' ').filter(Boolean);let ti=0;
+a.addEventListener('ended',()=>{if(T.length<2){a.currentTime=0}else{ti=(ti+1)%T.length;a.src=T[ti]}if(on&&!held)a.play().catch(()=>{})});
 b.addEventListener('click',()=>{on=!on;show();if(on)play();else{clearInterval(ramp);a.pause()}});
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&on&&!a.paused){a.pause();held=true}},true);
 const back=e=>{if(e.target.tagName==='VIDEO'&&held){held=false;if(on)play()}};
