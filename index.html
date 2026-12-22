@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#2b47c7">
+<meta name="theme-color" content="#5e2a8c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="من الفكرة للأثر">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#151b33,#eef1ff);--mute:light-dark(#5a6382,#a7b0d6);--line:light-dark(#dde3f7,#26305c);--card:light-dark(#ffffff,#121a3a);--soft:light-dark(#f1f4ff,#151d40);--deep:#2b47c7;--deep2:#1c2f8f;--teal:#2b47c7;--gold:#ff7a59;--c-lo:#2b47c7;--c-pd:#d9532f;--c-ni:#1f8a4c;--c-lr:#c2417a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150c22);--ink:light-dark(#1f1530,#f3eefa);--mute:light-dark(#655a78,#b6a9cc);--line:light-dark(#ebe2f5,#33244a);--card:light-dark(#ffffff,#1d1230);--soft:light-dark(#f7f2fc,#22163a);--deep:#5e2a8c;--deep2:#3d1863;--teal:#5e2a8c;--gold:#ffb35a;--c-lo:#5e2a8c;--c-pd:#2f6fd0;--c-ni:#1f8a4c;--c-lr:#d9532f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -42,15 +42,15 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .moe{height:66px;width:auto;flex:none}
 .org{border-inline-start:2px solid #ffffff40;padding-inline-start:18px;line-height:1.6}
 .org b{display:block;color:#fff;font-weight:600;font-size:16px}
-.inst{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:12px;background:linear-gradient(140deg,#ffb35a,#ff7a59);color:#fff;font-weight:700;cursor:pointer}
+.inst{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:12px;background:linear-gradient(140deg,#ffe08a,#ffb35a);color:#3a1a52;font-weight:700;cursor:pointer}
 .inst[hidden]{display:none}.inst img{border-radius:7px}
 @media(max-width:520px){.moe{height:50px}.top{gap:12px;font-size:13px;flex-wrap:wrap}.org{padding-inline-start:12px;flex:1 1 60%}.org b{font-size:14px}.inst{width:100%;justify-content:center}}
-.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 92% 4%,#ffd36ecc 0,#ffb35a55 12%,transparent 34%),radial-gradient(circle at 2% 100%,#1fd6c8aa 0,transparent 42%),radial-gradient(circle at 45% 130%,#ff7a5999 0,transparent 48%),linear-gradient(135deg,#291a78 0%,#2a3fc9 46%,#0d7aa6 100%)}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 92% 4%,#ffd36ecc 0,#ffb35a55 12%,transparent 34%),radial-gradient(circle at 2% 100%,#1fd6c8aa 0,transparent 42%),radial-gradient(circle at 45% 130%,#ff8fb188 0,transparent 48%),linear-gradient(135deg,#2e0f4f 0%,#5a2789 42%,#8a4bb0 78%,#a866bf 100%)}
 .hero::before{content:"";position:absolute;z-index:-1;width:260vmax;height:260vmax;right:calc(8% - 130vmax);top:-130vmax;background:repeating-conic-gradient(from 0deg,#ffffff1c 0deg 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(circle,#000 0,#0008 18%,transparent 42%);mask:radial-gradient(circle,#000 0,#0008 18%,transparent 42%);animation:rays 120s linear infinite}
-.hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#0b104033)}
+.hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#1e0b3333)}
 @keyframes rays{to{transform:rotate(360deg)}}
 .hhead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:end;padding:38px 0 6px}
-.kick{color:#ffd3b8;font-weight:600;margin-bottom:10px}
+.kick{color:#ffdca0;font-weight:600;margin-bottom:10px}
 .hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.1;font-weight:800}
 .hero h1 em{font-style:normal}
 .lead{font-size:18px;color:#e4e8ff;margin:14px 0 0;max-width:34em}
@@ -64,7 +64,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .journey::before{content:"";position:absolute;inset-inline:6%;top:78px;border-top:3px dashed #ffffffaa}
 .stop{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:none;border:0;color:#fff;padding:0;font:inherit}
 button.stop{cursor:pointer}
-.stop .c{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--sc);box-shadow:0 0 0 7px #ffffff26,0 14px 30px #0a145055;transition:transform .2s}
+.stop .c{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--sc);box-shadow:0 0 0 7px #ffffff26,0 14px 30px #2a0b4a55;transition:transform .2s}
 button.stop:hover .c,button.stop:focus-visible .c{transform:translateY(-5px)}
 .stop.end .c{background:linear-gradient(140deg,#ffd36e,#ff7a59);color:#fff}
 .stop.end:last-child .c{background:linear-gradient(140deg,#5be0b3,#0f9b8e)}
@@ -76,6 +76,43 @@ button.stop:hover .c,button.stop:focus-visible .c{transform:translateY(-5px)}
 @media(max-width:700px){.journey{flex-direction:column;align-items:stretch;gap:14px;padding:26px 0 34px}.journey::before{inset-inline:auto;inset-inline-start:33px;top:30px;bottom:44px;border-top:0;border-inline-start:3px dashed #ffffff66}.stop{flex-direction:row;text-align:start;gap:14px}.stop .c{width:68px;height:68px;flex:none}.stop .c svg{width:32px;height:32px}.stop b{margin:0}.stop div{display:flex;flex-direction:column}}
 @media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;color:#fff;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 22%,#ffd36e99 0,transparent 30%),radial-gradient(circle at 0% 100%,#1fd6c899 0,transparent 42%),radial-gradient(circle at 100% 100%,#ff8fb177 0,transparent 40%),linear-gradient(160deg,#2e0f4f 0%,#5a2789 50%,#8a4bb0 100%);transition:opacity .7s,visibility .7s}
+.intro::before{content:"";position:absolute;z-index:-1;width:240vmax;height:240vmax;left:calc(50% - 120vmax);top:calc(22% - 120vmax);background:repeating-conic-gradient(from 0deg,#ffffff22 0deg 3deg,transparent 3deg 10deg);-webkit-mask:radial-gradient(circle,#000 0,#0007 16%,transparent 40%);mask:radial-gradient(circle,#000 0,#0007 16%,transparent 40%);animation:rays 90s linear infinite}
+.intro.out{opacity:0;visibility:hidden}
+.intro[hidden]{display:none}
+.intro .in{max-width:640px;animation:rise 1s ease-out both}
+.intro .moe{height:58px;width:auto;margin:0 auto 26px;display:block;opacity:.95}
+.intro .bulb{width:128px;height:128px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#ffe08a,#ff9a5a);box-shadow:0 0 0 10px #ffffff1f,0 0 60px #ffd36eaa;animation:glow 2.4s ease-in-out 1s infinite}
+.intro .bulb svg{width:64px;height:64px;color:#fff}
+.intro h2{font-size:clamp(36px,7vw,60px);font-weight:800;line-height:1.15}
+.intro p{font-size:18px;color:#efe4fb;margin:12px 0 4px}
+.intro small{display:block;font-size:14.5px;color:#e2d3f3;margin-bottom:28px}
+.intro .go{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:10px 30px;border:0;border-radius:99px;background:linear-gradient(140deg,#ffe08a,#ffb35a);color:#3a1a52;font:700 19px "Noto Kufi Arabic",sans-serif;cursor:pointer;box-shadow:0 14px 34px #1e0b3366}
+.intro .go svg{width:24px;height:24px}
+.intro .skip{display:block;margin:16px auto 0;min-height:44px;padding:8px 16px;border:0;background:none;color:#eadcf8;font:inherit;text-decoration:underline;cursor:pointer}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes glow{50%{box-shadow:0 0 0 16px #ffffff14,0 0 90px #ffd36ecc}}
+</style>
+<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT"><div class="in">
+ <img class="moe" src="moe.png" alt="شعار وزارة التعليم">
+ <div class="bulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div>
+ <h2 id="introT">من الفكرة إلى الأثر</h2>
+ <p>المبادرات النوعية للفصل الدراسي الأول 1448هـ</p>
+ <small>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز · جازان</small>
+ <button class="go" id="introGo" type="button">ابدأ الرحلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+ <button class="skip" id="introSkip" type="button">الدخول بدون صوت</button>
+</div></div>
+<script>
+{
+const o=document.getElementById('intro');let seen=false;
+try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+if(!seen&&!location.hash){o.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>document.getElementById('introGo').focus(),300)}
+const done=snd=>{try{sessionStorage.setItem('introSeen','1')}catch(e){};o.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>{o.hidden=true},750);if(snd){const b=document.getElementById('snd');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}};
+document.getElementById('introGo').addEventListener('click',()=>done(true));
+document.getElementById('introSkip').addEventListener('click',()=>done(false));
+}
+</script>
 <header class="hero">
  <div class="wrap">
   <div class="top"><img class="moe" src="moe.png" alt="شعار وزارة التعليم" width="458" height="239"><span class="org"><b>الإدارة العامة للتعليم بمنطقة جازان</b>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز</span><button class="inst" id="inst" type="button" hidden><img src="icon-192.png" alt="" width="28" height="28">تثبيت كتطبيق</button></div>
@@ -126,7 +163,7 @@ main{position:relative;isolation:isolate}
 .sd{color:var(--mute);margin:0 0 18px;max-width:60em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .card{display:flex;flex-direction:column;text-align:start;gap:10px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #2b47c722}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #5e2a8c22}
 .card .lbl{align-self:flex-start}
 .card h3{font-size:19px;color:var(--ink)}
 .card .t{font-size:14px;color:var(--mute)}
@@ -142,7 +179,7 @@ main{position:relative;isolation:isolate}
 <main class="wrap" id="list" aria-live="polite"></main>
 
 <style>
-footer{background:linear-gradient(135deg,#291a78,#1c2f8f 50%,#0d6f96);color:#dbe1ff;padding:30px 0;font-size:14.5px}
+footer{background:linear-gradient(135deg,#2e0f4f,#4a1f73 55%,#7b3fa3);color:#dbe1ff;padding:30px 0;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer b{color:#fff}
 </style>
@@ -156,11 +193,11 @@ footer b{color:#fff}
 <style>
 .dv{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 .dv[hidden]{display:none}
-.dbar{position:sticky;top:0;z-index:2;background:linear-gradient(90deg,#291a78,#2a3fc9 55%,#0d7aa6);color:#fff}
+.dbar{position:sticky;top:0;z-index:2;background:linear-gradient(90deg,#2e0f4f,#5a2789 55%,#8a4bb0);color:#fff}
 .dbar .wrap{display:flex;align-items:center;gap:8px;padding-block:8px}
 .dbar button{min-height:44px;min-width:44px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;cursor:pointer;padding:6px 14px;font-weight:600}
 .dbar .ct{margin-inline-start:auto;font-size:14px;color:#dbe1ff}
-.dh{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:28px 0 26px;background:radial-gradient(circle at 95% 0%,#ffd36e88 0,transparent 32%),radial-gradient(circle at 0% 100%,#ffffff2a 0,transparent 40%),linear-gradient(135deg,color-mix(in srgb,var(--sc) 55%,#141245),var(--sc))}
+.dh{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:28px 0 26px;background:radial-gradient(circle at 95% 0%,#ffd36e88 0,transparent 32%),radial-gradient(circle at 0% 100%,#ffffff2a 0,transparent 40%),linear-gradient(135deg,color-mix(in srgb,var(--sc) 55%,#1e0b33),var(--sc))}
 .dh .lbl{background:#ffffff2e}
 .dh .meta div{background:#ffffff17;border-color:#ffffff33;color:#fff}
 .dh .meta span{color:#ffffffbf}
@@ -182,6 +219,8 @@ footer b{color:#fff}
 .links a::after{content:"↖";font-size:14px}
 .vid{margin-top:20px;max-width:760px}
 .vid video{width:100%;border-radius:14px;background:#000;display:block}
+.frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vbtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;background:#fff;color:var(--sc);font-weight:700;text-decoration:none}
 .vid p{margin:6px 0 0;font-size:14px;color:var(--mute)}
 .pages{padding:26px 0 10px}
 .pages h3{font-size:22px;margin-bottom:4px}
@@ -253,7 +292,7 @@ $('iosX').addEventListener('click',()=>{$('ios').hidden=true});
 </script>
 <style>
 .snd{position:fixed;bottom:16px;inset-inline-end:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px 8px 14px;border-radius:99px;border:0;background:var(--deep);color:#fff;box-shadow:0 8px 24px #0005;font-weight:600;font-size:15px;cursor:pointer}
-.snd[aria-pressed=true]{background:linear-gradient(140deg,#ffb35a,#ff7a59);color:#fff}
+.snd[aria-pressed=true]{background:linear-gradient(140deg,#ffe08a,#ffb35a);color:#3a1a52}
 .snd[aria-pressed=true] .w{animation:wv 1.4s ease-in-out infinite}.snd[aria-pressed=true] .w+.w{animation-delay:.3s}
 @keyframes wv{50%{opacity:.25}}
 .snd svg{width:22px;height:22px;flex:none}
@@ -272,7 +311,7 @@ const play=()=>a.play().then(fadeIn).catch(()=>{on=false;show()});
 b.addEventListener('click',()=>{on=!on;show();if(on)play();else{clearInterval(ramp);a.pause()}});
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&on&&!a.paused){a.pause();held=true}},true);
 const back=e=>{if(e.target.tagName==='VIDEO'&&held){held=false;if(on)play()}};
-document.addEventListener('dv-change',()=>{if(held){held=false;if(on)play()}});document.addEventListener('pause',back,true);document.addEventListener('ended',back,true);
+document.addEventListener('vid-page',()=>{if(on&&!a.paused){a.pause();held=true}});document.addEventListener('dv-change',()=>{if(held){held=false;if(on)play()}});document.addEventListener('pause',back,true);document.addEventListener('ended',back,true);
 }
 </script>
 <script>
@@ -329,7 +368,7 @@ const I=[
  {k:'istihqaq',s:'pd',f:'istihqaq',np:3,t:'منصة «استحقاق» للتدرب على اختبار الرخصة المهنية (التربوي العام)',w:'إعداد وكيلة الشؤون التعليمية جميلة أحمد الفيفي',g:'المعلمون والمعلمات، بدءًا بمنسوبات المدرسة',d:'من الفصل الدراسي الأول 1448هـ وطوال العام',
   x:'منصة مجانية تعمل من الجوال والحاسب، فيها أسئلة مصنفة على معايير الرخصة المهنية بتغذية راجعة فورية، واختبار تجريبي شامل، وصفحة «أخطائي»، جاءت استجابة لقلة الحاصلات على الرخصة.',
   m:[['1,547','سؤالًا تدريبيًا'],['82','اختبارًا قصيرًا'],['539','زيارة للمنصة'],['80','مرة أداء للاختبارات']],
-  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',
+  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',e:'1Y-ZIUMv0frarhfz-C7-cQ_JVXa7BQab7',ec:'مقطع شرح منصة «استحقاق» وطريقة استخدامها (دقيقتان)',
   l:[['فتح منصة «استحقاق»','https://estehqaq.pages.dev/'],['مقطع: شرح المنصة','https://drive.google.com/file/d/1Y-ZIUMv0frarhfz-C7-cQ_JVXa7BQab7/view?usp=sharing'],['مقطع: كيف بُنيت المنصة','https://drive.google.com/file/d/1kLQIUOtLaQxannvNhqIduxtKJ-GcfY9r/view?usp=sharing']]},
  {k:'safirat',s:'pd',f:'safirat',np:2,t:'سفيرات التقنية: وعي وتمكين رقمي',w:'منى عويض الثمالي',g:'طالبات المراحل الثلاث',d:'الفصل الدراسي الأول 1448هـ',
   x:'ورش رقمية عن بُعد تقدمها المعلمة وطالبات متميزات لزميلاتهن: كانفا وأدوات التصميم، وتحرير الفيديو، وتوليد الأصوات، وتطبيقات الذكاء الاصطناعي.',
@@ -355,6 +394,7 @@ const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
+const framed=(()=>{try{return self!==top}catch(e){return true}})();
 const sec=id=>S.find(s=>s.id===id),num=n=>'\u200e'+n+'\u200e';
 let cur='all',q='';
 $('stats').innerHTML=[[I.length,'مبادرة'],[S.length,'مجالات'],[I.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[I.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
@@ -372,7 +412,7 @@ function list(){
   if(cur!=='all'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
-   L.map(i=>`<button type="button" class="card" data-k="${i.k}"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${i.v?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
+   L.map(i=>`<button type="button" class="card" data-k="${i.k}"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${(i.v||i.e)?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
  }
  $('list').innerHTML=h||'<p class="none">لا توجد مبادرة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
@@ -381,13 +421,14 @@ let pages=[],zi=0;
 function open(k,gesture){
  const O=order(),n=O.findIndex(i=>i.k===k); if(n<0)return close(true);
  const i=O[n],s=sec(i.s),p=O[(n-1+O.length)%O.length],x=O[(n+1)%O.length];
- {const ov=$('vd');if(ov){ov.pause();document.dispatchEvent(new Event('dv-change'))}}
+ {const ov=$('vd');if(ov)ov.pause();document.dispatchEvent(new Event('dv-change'))}
  pages=Array.from({length:i.np},(_,j)=>`${i.f}-${j+1}.jpg`);
  $('ct').textContent=`${n+1} من ${O.length}`;
  $('pv').dataset.k=p.k;$('nx').dataset.k=x.k;
  $('dbody').innerHTML=`<div class="dh" style="--sc:var(${s.c})"><div class="wrap"><span class="lbl">${esc(s.n)}</span><h2 id="dt">${esc(i.t)}</h2>
   <div class="meta"><div><span>المنفذة</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
   <p class="sum">${esc(i.x)}</p>
+  ${i.e?(framed?`<div class="vid" style="margin:0 0 20px"><a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a></div>`:`<div class="vid" style="margin:0 0 20px"><div class="frame"><iframe src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe></div><p>${esc(i.ec)}</p></div>`):''}
   ${i.v?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="yamal-poster.jpg" src="yamal.mp4"></video><p>مقطع «يا مال العز» يعمل مع فتح المبادرة.</p></div>`:''}
   <div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>
   ${i.o?`<p class="note">${esc(i.o)}</p>`:''}
@@ -399,6 +440,7 @@ function open(k,gesture){
  </div>`;
  const d=$('dv'); d.hidden=false; d.scrollTop=0; document.body.style.overflow='hidden';
  if(location.hash!=='#'+k)history.pushState(null,'','#'+k);
+ if(i.e)document.dispatchEvent(new Event('vid-page'));
  const v=$('vd'); if(v&&gesture){v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})}
  $('back').focus({preventScroll:true});
 }
