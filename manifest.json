@@ -1,6 +1,6 @@
 {
-  "name": "من الفكرة إلى الأثر – مبادرات مدرستنا",
-  "short_name": "مبادراتنا",
+  "name": "من الفكرة إلى الأثر – المبادرات النوعية",
+  "short_name": "من الفكرة للأثر",
   "description": "مبادرات الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز في الفصل الدراسي الأول 1448هـ.",
   "id": "./",
   "start_url": "./",
@@ -8,8 +8,8 @@
   "display": "standalone",
   "dir": "rtl",
   "lang": "ar",
-  "background_color": "#0d3a42",
-  "theme_color": "#0d3a42",
+  "background_color": "#2b47c7",
+  "theme_color": "#2b47c7",
   "icons": [
     {
       "src": "icon-192.png",

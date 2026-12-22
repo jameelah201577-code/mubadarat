@@ -8,13 +8,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#0d3a42">
+<meta name="theme-color" content="#2b47c7">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="مبادراتنا">
+<meta name="apple-mobile-web-app-title" content="من الفكرة للأثر">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="من الفكرة إلى الأثر: مبادرات مدرستنا 1448هـ">
+<meta property="og:title" content="من الفكرة إلى الأثر: المبادرات النوعية 1448هـ">
 <meta property="og:description" content="سبع عشرة مبادرة من الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز، بأرقامها وتقاريرها وشواهدها.">
 <meta property="og:image" content="https://jameelah201577-code.github.io/mubadarat/og.jpg">
 <meta property="og:url" content="https://jameelah201577-code.github.io/mubadarat/">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1d21);--ink:light-dark(#14262a,#e8f0ef);--mute:light-dark(#55676a,#9fb3b2);--line:light-dark(#dfe7e5,#21393d);--card:light-dark(#ffffff,#10272c);--soft:light-dark(#eef5f3,#132e33);--deep:#0d3a42;--deep2:#0a2d33;--teal:#1b8a7e;--gold:#e0a93b;--c-lo:#12806e;--c-pd:#3762a8;--c-ni:#2a7a3b;--c-lr:#b4593a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1330);--ink:light-dark(#151b33,#eef1ff);--mute:light-dark(#5a6382,#a7b0d6);--line:light-dark(#dde3f7,#26305c);--card:light-dark(#ffffff,#121a3a);--soft:light-dark(#f1f4ff,#151d40);--deep:#2b47c7;--deep2:#1c2f8f;--teal:#2b47c7;--gold:#ff7a59;--c-lo:#2b47c7;--c-pd:#d9532f;--c-ni:#1f8a4c;--c-lr:#c2417a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -38,50 +38,58 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 
 <style>
 .hero{background:var(--deep);color:#fff;overflow:hidden}
-.top{display:flex;gap:18px;align-items:center;padding:18px 0;font-size:14.5px;color:#cfe5e1;border-bottom:1px solid #ffffff22}
+.top{display:flex;gap:18px;align-items:center;padding:18px 0;font-size:14.5px;color:#dbe1ff;border-bottom:1px solid #ffffff22}
 .moe{height:66px;width:auto;flex:none}
 .org{border-inline-start:2px solid #ffffff40;padding-inline-start:18px;line-height:1.6}
 .org b{display:block;color:#fff;font-weight:600;font-size:16px}
-.inst{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:12px;background:var(--gold);color:#1d1a10;font-weight:700;cursor:pointer}
+.inst{margin-inline-start:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:12px;background:var(--gold);color:#fff;font-weight:700;cursor:pointer}
 .inst[hidden]{display:none}.inst img{border-radius:7px}
 @media(max-width:520px){.moe{height:50px}.top{gap:12px;font-size:13px;flex-wrap:wrap}.org{padding-inline-start:12px;flex:1 1 60%}.org b{font-size:14px}.inst{width:100%;justify-content:center}}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center;padding:44px 0 52px}
-.kick{color:var(--gold);font-weight:600;margin-bottom:10px}
-.hero h1{font-size:clamp(36px,6vw,58px);line-height:1.12;font-weight:800}
-.lead{font-size:18px;color:#d5e9e5;margin:16px 0 26px;max-width:36em}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:26px}
-.stats div{background:#ffffff12;border-radius:14px;padding:12px 14px}
-.stats b{display:block;font:800 30px/1.1 "Noto Kufi Arabic",sans-serif;color:#fff}
-.stats span{font-size:13.5px;color:#cfe5e1}
-.who{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px;color:#cfe5e1}
-.who b{display:block;color:#fff;font-size:16px}
-.fan{position:relative;height:440px}
-.fan img{position:absolute;width:52%;aspect-ratio:595/842;object-fit:cover;object-position:top;border-radius:6px;box-shadow:0 18px 40px #0007;background:#fff}
-.fan img:nth-child(1){top:30px;right:2%;transform:rotate(7deg)}
-.fan img:nth-child(2){top:10px;right:24%;transform:rotate(-3deg);z-index:2}
-.fan img:nth-child(3){top:44px;left:2%;transform:rotate(-9deg);z-index:1}
-.fan img:nth-child(4){top:150px;right:12%;transform:rotate(2deg);z-index:3;width:44%}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);padding:30px 0 36px}.fan{height:300px;order:-1}.fan img{width:40%}.fan img:nth-child(4){width:36%;top:90px}}
-@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fan{height:230px}}
+.hero{position:relative;background:var(--deep) radial-gradient(#ffffff1f 1.2px,transparent 1.4px) 0 0/24px 24px}
+.hhead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:end;padding:38px 0 6px}
+.kick{color:#ffd3b8;font-weight:600;margin-bottom:10px}
+.hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.1;font-weight:800}
+.hero h1 em{font-style:normal}
+.lead{font-size:18px;color:#e4e8ff;margin:14px 0 0;max-width:34em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.stats div{border:1px solid #ffffff33;border-radius:14px;padding:10px 12px}
+.stats b{display:block;font:800 28px/1.1 "Noto Kufi Arabic",sans-serif;color:#fff}
+.stats span{font-size:13px;color:#dbe1ff;line-height:1.4;display:block}
+.who{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#dbe1ff}
+.who b{display:block;color:#fff;font-size:15.5px}
+.journey{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:34px 0 44px}
+.journey::before{content:"";position:absolute;inset-inline:6%;top:78px;border-top:3px dashed #ffffff66}
+.stop{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:none;border:0;color:#fff;padding:0;font:inherit}
+button.stop{cursor:pointer}
+.stop .c{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--sc);box-shadow:0 12px 26px #0a145040;transition:transform .2s}
+button.stop:hover .c,button.stop:focus-visible .c{transform:translateY(-5px)}
+.stop.end .c{background:var(--gold);color:#fff}
+.stop .c svg{width:40px;height:40px}
+.stop b{font:700 16px/1.35 "Noto Kufi Arabic",sans-serif;margin-top:6px}
+.stop span{font-size:13.5px;color:#dbe1ff}
+.stop div{display:flex;flex-direction:column;align-items:inherit}
+@media(max-width:860px){.hhead{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:28px}}
+@media(max-width:700px){.journey{flex-direction:column;align-items:stretch;gap:14px;padding:26px 0 34px}.journey::before{inset-inline:auto;inset-inline-start:33px;top:30px;bottom:44px;border-top:0;border-inline-start:3px dashed #ffffff66}.stop{flex-direction:row;text-align:start;gap:14px}.stop .c{width:68px;height:68px;flex:none}.stop .c svg{width:32px;height:32px}.stop b{margin:0}.stop div{display:flex;flex-direction:column}}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <header class="hero">
  <div class="wrap">
   <div class="top"><img class="moe" src="moe.png" alt="شعار وزارة التعليم" width="458" height="239"><span class="org"><b>الإدارة العامة للتعليم بمنطقة جازان</b>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز</span><button class="inst" id="inst" type="button" hidden><img src="icon-192.png" alt="" width="28" height="28">تثبيت كتطبيق</button></div>
-  <div class="hgrid">
+  <div class="hhead">
    <div>
-    <div class="kick">مبادرات مدرستنا · الفصل الدراسي الأول 1448هـ</div>
-    <h1>من الفكرة<br>إلى الأثر</h1>
-    <p class="lead">سبع عشرة مبادرة نفذتها منسوبات المدرسة، لكل واحدة صفحة فيها ملخصها وأرقامها وروابطها وتقريرها كاملًا بشواهده.</p>
+    <div class="kick">المبادرات النوعية · الفصل الدراسي الأول 1448هـ</div>
+    <h1>من الفكرة <em>إلى الأثر</em></h1>
+    <p class="lead">سبع عشرة مبادرة نفذتها منسوبات المدرسة: كل واحدة بدأت فكرة، وانتهت بأثر تقيسه الأرقام وتشهد له التقارير.</p>
+   </div>
+   <div>
     <div class="stats" id="stats"></div>
     <div class="who">
      <div>إعداد ومتابعة: وكيلة الشؤون التعليمية<b>جميلة أحمد مسعود الفيفي</b></div>
      <div>مديرة المدرسة<b>فاطمة علي مهدي</b></div>
     </div>
    </div>
-   <div class="fan" aria-hidden="true">
-    <img src="t-dad-3.jpg" alt=""><img src="t-timss-5.jpg" alt=""><img src="t-yamal-1.jpg" alt=""><img src="t-itmaen-3.jpg" alt="">
-   </div>
   </div>
+  <div class="journey" id="journey" aria-label="رحلة المبادرات من الفكرة إلى الأثر"></div>
  </div>
 </header>
 
@@ -106,12 +114,13 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 main{padding:10px 0 60px}
 .sec{padding-top:34px}
 .sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-.sh h2{font-size:clamp(24px,3.2vw,32px);color:var(--sc)}
+.sh h2{font-size:clamp(24px,3.2vw,32px);color:var(--sc);display:flex;align-items:center;gap:12px}
+.sh .ic{width:46px;height:46px;border-radius:50%;display:inline-grid;place-items:center;background:var(--sc);color:#fff;flex:none}.sh .ic svg{width:26px;height:26px}
 .sh span{color:var(--mute);font-weight:600}
 .sd{color:var(--mute);margin:0 0 18px;max-width:60em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .card{display:flex;flex-direction:column;text-align:start;gap:10px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .15s,box-shadow .15s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0d3a4222}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #2b47c722}
 .card .lbl{align-self:flex-start}
 .card h3{font-size:19px;color:var(--ink)}
 .card .t{font-size:14px;color:var(--mute)}
@@ -127,13 +136,13 @@ main{padding:10px 0 60px}
 <main class="wrap" id="list" aria-live="polite"></main>
 
 <style>
-footer{background:var(--deep2);color:#cfe5e1;padding:30px 0;font-size:14.5px}
+footer{background:var(--deep2);color:#dbe1ff;padding:30px 0;font-size:14.5px}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer b{color:#fff}
 </style>
 <footer>
  <div class="wrap">
-  <img src="moe.png" alt="شعار وزارة التعليم" style="height:44px;width:auto"><span><b>من الفكرة إلى الأثر</b> · مبادرات مدرستنا في الفصل الدراسي الأول 1448هـ</span>
+  <img src="moe.png" alt="شعار وزارة التعليم" style="height:44px;width:auto"><span><b>من الفكرة إلى الأثر</b> · المبادرات النوعية للفصل الدراسي الأول 1448هـ</span>
   <span>إعداد ومتابعة: وكيلة الشؤون التعليمية جميلة أحمد مسعود الفيفي · مديرة المدرسة: فاطمة علي مهدي</span>
  </div>
 </footer>
@@ -144,7 +153,7 @@ footer b{color:#fff}
 .dbar{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff}
 .dbar .wrap{display:flex;align-items:center;gap:8px;padding-block:8px}
 .dbar button{min-height:44px;min-width:44px;border:0;border-radius:12px;background:#ffffff1c;color:#fff;cursor:pointer;padding:6px 14px;font-weight:600}
-.dbar .ct{margin-inline-start:auto;font-size:14px;color:#cfe5e1}
+.dbar .ct{margin-inline-start:auto;font-size:14px;color:#dbe1ff}
 .dh{background:var(--soft);padding:28px 0 26px;border-bottom:1px solid var(--line)}
 .dh h2{font-size:clamp(26px,4vw,40px);margin:10px 0 14px}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:16px}
@@ -190,7 +199,7 @@ footer b{color:#fff}
 .zm[hidden]{display:none}
 .zt{display:flex;gap:8px;justify-content:flex-start;align-items:center;padding:8px 12px;color:#fff}
 .zt button{min-width:44px;min-height:44px;border:0;border-radius:12px;background:#ffffff22;color:#fff;font-size:20px;cursor:pointer}
-.zt span{margin-inline-start:auto;font-size:14px;color:#cfe5e1}
+.zt span{margin-inline-start:auto;font-size:14px;color:#dbe1ff}
 .zs{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start}
 .zs img{width:min(100%,1000px);height:auto;background:#fff;cursor:zoom-in;margin:0 auto}
 .zs.on img{width:auto;max-width:none;cursor:zoom-out}
@@ -228,6 +237,28 @@ if(!framed&&!app){
 }
 b.addEventListener('click',async()=>{if(ev){ev.prompt();try{await ev.userChoice}catch(e){}ev=null;b.hidden=true}else if(ios)$('ios').hidden=false});
 $('iosX').addEventListener('click',()=>{$('ios').hidden=true});
+}
+</script>
+<style>
+.snd{position:fixed;bottom:16px;inset-inline-end:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px 8px 14px;border-radius:99px;border:0;background:var(--deep);color:#fff;box-shadow:0 8px 24px #0005;font-weight:600;font-size:15px;cursor:pointer}
+.snd[aria-pressed=true]{background:var(--gold);color:#fff}
+.snd svg{width:22px;height:22px;flex:none}
+.snd .w{opacity:.35}.snd[aria-pressed=true] .w{opacity:1}
+@media(max-width:600px){.snd{width:52px;height:52px;padding:0;justify-content:center}.snd span{display:none}}
+</style>
+<button class="snd" id="snd" type="button" aria-pressed="false" title="صوت ماء هادئ وتغريد عصافير، بلا موسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت الطبيعة</span></button>
+<audio id="amb" src="ambient.mp3" loop preload="none"></audio>
+<script>
+{
+const a=document.getElementById('amb'),b=document.getElementById('snd'),L=document.getElementById('sndL');
+let on=false,held=false,ramp=null;
+const show=()=>{b.setAttribute('aria-pressed',on);L.textContent=on?'إيقاف الصوت':'صوت الطبيعة'};
+const fadeIn=()=>{clearInterval(ramp);let v=0;try{a.volume=0}catch(e){};ramp=setInterval(()=>{v=Math.min(0.4,v+0.02);try{a.volume=v}catch(e){};if(v>=0.4)clearInterval(ramp)},70)};
+const play=()=>a.play().then(fadeIn).catch(()=>{on=false;show()});
+b.addEventListener('click',()=>{on=!on;show();if(on)play();else{clearInterval(ramp);a.pause()}});
+document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&on&&!a.paused){a.pause();held=true}},true);
+const back=e=>{if(e.target.tagName==='VIDEO'&&held){held=false;if(on)play()}};
+document.addEventListener('dv-change',()=>{if(held){held=false;if(on)play()}});document.addEventListener('pause',back,true);document.addEventListener('ended',back,true);
 }
 </script>
 <script>
@@ -301,11 +332,22 @@ const I=[
   m:[['101','طالبة مشاركة'],['40','ولي أمر'],['141','شهادة مشاركة'],['141','جملة في الحائط']],
   o:'حتى مساء 13 رجب 1448هـ الموافق 22 ديسمبر 2026م.',l:[['فتح منصة «اطمئن»','https://maharatmob.com/itmaen?c=T63636']]}
 ];
+const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ lo:'<path d="M3 5.5C5 4.5 8 4.5 12 6c4-1.5 7-1.5 9-.5V19c-2-1-5-1-9 .5-4-1.5-7-1.5-9-.5z"/><path d="M12 6v13.5"/>',
+ pd:'<path d="M4 20h4v-4h4v-4h4V8h4"/><path d="M14 4h6v6"/><path d="M20 4l-7 7"/>',
+ ni:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+ lr:'<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M12 15.5l-2.6-2.5a1.7 1.7 0 0 1 2.6-2.2 1.7 1.7 0 0 1 2.6 2.2z"/>',
+ impact:'<path d="M12 21v-8"/><path d="M12 13c0-3 2-5 6-5 0 3-2 5-6 5z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/><path d="M7 21h10"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
 const sec=id=>S.find(s=>s.id===id),num=n=>'\u200e'+n+'\u200e';
 let cur='all',q='';
 $('stats').innerHTML=[[I.length,'مبادرة'],[S.length,'مجالات'],[I.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[I.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('journey').innerHTML=`<div class="stop end"><span class="c">${svg('idea')}</span><div><b>الفكرة</b><span>من حاجة رأتها المعلمة</span></div></div>`+
+ S.map(s=>`<button type="button" class="stop" data-s="${s.id}" style="--sc:var(${s.c})"><span class="c">${svg(s.id)}</span><div><b>${esc(s.n)}</b><span>${cnt(I.filter(i=>i.s===s.id).length)}</span></div></button>`).join('')+
+ `<div class="stop end"><span class="c">${svg('impact')}</span><div><b>الأثر</b><span>أرقام وشواهد موثقة</span></div></div>`;
+$('journey').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(!b)return;cur=b.dataset.s;chips();list();window.scrollTo({top:$('list').offsetTop-80,behavior:'smooth'})});
 function chips(){
  $('chips').innerHTML=[{id:'all',n:'كل المبادرات'},...S].map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${cur===s.id}">${esc(s.n)}<small>${s.id==='all'?I.length:I.filter(i=>i.s===s.id).length}</small></button>`).join('');
 }
@@ -315,7 +357,7 @@ function list(){
  for(const s of S){
   if(cur!=='all'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
-  h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
+  h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
    L.map(i=>`<button type="button" class="card" data-k="${i.k}"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${i.v?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
  }
  $('list').innerHTML=h||'<p class="none">لا توجد مبادرة بهذا الاسم. جرّبي كلمة أخرى.</p>';
@@ -325,6 +367,7 @@ let pages=[],zi=0;
 function open(k,gesture){
  const O=order(),n=O.findIndex(i=>i.k===k); if(n<0)return close(true);
  const i=O[n],s=sec(i.s),p=O[(n-1+O.length)%O.length],x=O[(n+1)%O.length];
+ {const ov=$('vd');if(ov){ov.pause();document.dispatchEvent(new Event('dv-change'))}}
  pages=Array.from({length:i.np},(_,j)=>`${i.f}-${j+1}.jpg`);
  $('ct').textContent=`${n+1} من ${O.length}`;
  $('pv').dataset.k=p.k;$('nx').dataset.k=x.k;
@@ -346,7 +389,7 @@ function open(k,gesture){
  $('back').focus({preventScroll:true});
 }
 function close(fromHash){
- const v=$('vd'); if(v)v.pause();
+ const v=$('vd'); if(v)v.pause(); document.dispatchEvent(new Event('dv-change'));
  $('dv').hidden=true; $('dbody').innerHTML=''; document.body.style.overflow='';
  if(!fromHash&&location.hash)history.pushState(null,'',location.pathname+location.search);
 }
