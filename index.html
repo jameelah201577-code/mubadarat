@@ -219,6 +219,7 @@ footer b{color:#fff}
 .links a::after{content:"↖";font-size:14px}
 .vid{margin-top:20px;max-width:760px}
 .vid video{width:100%;border-radius:14px;background:#000;display:block}
+.vt{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.vt button{min-height:42px;padding:6px 16px;border-radius:99px;border:1px solid #ffffff66;background:#ffffff17;color:#fff;font:inherit;font-weight:600;cursor:pointer}.vt button[aria-selected=true]{background:#fff;color:var(--sc);border-color:#fff}
 .frame{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vbtn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:12px;background:#fff;color:var(--sc);font-weight:700;text-decoration:none}
 .vid p{margin:6px 0 0;font-size:14px;color:var(--mute)}
@@ -368,8 +369,8 @@ const I=[
  {k:'istihqaq',s:'pd',f:'istihqaq',np:3,t:'منصة «استحقاق» للتدرب على اختبار الرخصة المهنية (التربوي العام)',w:'جميلة أحمد مسعود الفيفي',g:'المعلمون والمعلمات، بدءًا بمنسوبات المدرسة',d:'من الفصل الدراسي الأول 1448هـ وطوال العام',
   x:'منصة مجانية تعمل من الجوال والحاسب، فيها أسئلة مصنفة على معايير الرخصة المهنية بتغذية راجعة فورية، واختبار تجريبي شامل، وصفحة «أخطائي»، جاءت استجابة لقلة الحاصلات على الرخصة.',
   m:[['1,547','سؤالًا تدريبيًا'],['82','اختبارًا قصيرًا'],['539','زيارة للمنصة'],['80','مرة أداء للاختبارات']],
-  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',e:'1Y-ZIUMv0frarhfz-C7-cQ_JVXa7BQab7',ec:'مقطع شرح منصة «استحقاق» وطريقة استخدامها (دقيقتان)',
-  l:[['فتح منصة «استحقاق»','https://estehqaq.pages.dev/'],['مقطع: شرح المنصة','https://drive.google.com/file/d/1Y-ZIUMv0frarhfz-C7-cQ_JVXa7BQab7/view?usp=sharing'],['مقطع: كيف بُنيت المنصة','https://drive.google.com/file/d/1kLQIUOtLaQxannvNhqIduxtKJ-GcfY9r/view?usp=sharing']]},
+  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',vids:[['istihqaq-use','طريقة استخدام المنصة'],['istihqaq-build','كيف بُنيت المنصة؟']],
+  l:[['فتح منصة «استحقاق»','https://estehqaq.pages.dev/']]},
  {k:'safirat',s:'pd',f:'safirat',np:2,t:'سفيرات التقنية: وعي وتمكين رقمي',w:'منى عويض الثمالي',g:'طالبات المراحل الثلاث',d:'الفصل الدراسي الأول 1448هـ',
   x:'ورش رقمية عن بُعد تقدمها المعلمة وطالبات متميزات لزميلاتهن: كانفا وأدوات التصميم، وتحرير الفيديو، وتوليد الأصوات، وتطبيقات الذكاء الاصطناعي.',
   m:[['تيمز','ورش عن بُعد'],['3','مراحل دراسية']]},
@@ -412,7 +413,7 @@ function list(){
   if(cur!=='all'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
-   L.map(i=>`<button type="button" class="card" data-k="${i.k}"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${(i.v||i.e)?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
+   L.map(i=>`<button type="button" class="card" data-k="${i.k}"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${i.vids?' · مقطعان مرئيان':(i.v||i.e)?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
  }
  $('list').innerHTML=h||'<p class="none">لا توجد مبادرة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
@@ -428,6 +429,7 @@ function open(k,gesture){
  $('dbody').innerHTML=`<div class="dh" style="--sc:var(${s.c})"><div class="wrap"><span class="lbl">${esc(s.n)}</span><h2 id="dt">${esc(i.t)}</h2>
   <div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
   <p class="sum">${esc(i.x)}</p>
+  ${i.vids?`<div class="vid" style="margin:0 0 20px"><div class="vt" role="tablist" aria-label="مقاطع المبادرة">${i.vids.map(([f,c],j)=>`<button type="button" role="tab" aria-selected="${j===0}" data-vs="${f}">${esc(c)}</button>`).join('')}</div><video id="vd" controls playsinline preload="metadata" poster="${i.vids[0][0]}.jpg" src="${i.vids[0][0]}.mp4"></video><p>يعمل المقطع الأول مع فتح المبادرة، والثاني بالضغط على اسمه.</p></div>`:''}
   ${i.e?(framed?`<div class="vid" style="margin:0 0 20px"><a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a></div>`:`<div class="vid" style="margin:0 0 20px"><div class="frame"><iframe src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe></div><p>${esc(i.ec)}</p></div>`):''}
   ${i.v?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="yamal-poster.jpg" src="yamal.mp4"></video><p>مقطع «يا مال العز» يعمل مع فتح المبادرة.</p></div>`:''}
   <div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>
@@ -454,7 +456,7 @@ const unzoom=()=>{$('zm').hidden=true};
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;chips();list();window.scrollTo({top:$('list').offsetTop-80,behavior:'smooth'})});
 $('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
 $('list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.k,true)});
-$('dv').addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z)return zoom(+z.dataset.z);const b=e.target.closest('[data-k]');if(b)open(b.dataset.k,true)});
+$('dv').addEventListener('click',e=>{const t=e.target.closest('[data-vs]');if(t){const v=$('vd');for(const x of t.parentNode.children)x.setAttribute('aria-selected',x===t);v.poster=''+t.dataset.vs+'.jpg';v.src=''+t.dataset.vs+'.mp4';v.play().catch(()=>{});return}const z=e.target.closest('[data-z]');if(z)return zoom(+z.dataset.z);const b=e.target.closest('[data-k]');if(b)open(b.dataset.k,true)});
 $('back').addEventListener('click',()=>close());
 $('zc').addEventListener('click',unzoom);$('zp').addEventListener('click',()=>zoom(zi-1));$('zn').addEventListener('click',()=>zoom(zi+1));
 $('zz').addEventListener('click',()=>$('zs').classList.toggle('on'));$('zi').addEventListener('click',()=>$('zs').classList.toggle('on'));
