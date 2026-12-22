@@ -47,6 +47,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 @media(max-width:520px){.moe{height:50px}.top{gap:12px;font-size:13px;flex-wrap:wrap}.org{padding-inline-start:12px;flex:1 1 60%}.org b{font-size:14px}.inst{width:100%;justify-content:center}}
 .hero{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 92% 4%,#f6e6ffcc 0,#e2b8ff55 12%,transparent 34%),radial-gradient(circle at 2% 100%,#b36ee699 0,transparent 42%),radial-gradient(circle at 45% 130%,#d98ad077 0,transparent 48%),linear-gradient(135deg,#2e0f4f 0%,#5a2789 42%,#8a4bb0 78%,#a866bf 100%)}
 .hero::before{content:"";position:absolute;z-index:-1;width:260vmax;height:260vmax;right:calc(8% - 130vmax);top:-130vmax;background:repeating-conic-gradient(from 0deg,#ffffff1c 0deg 3deg,transparent 3deg 11deg);-webkit-mask:radial-gradient(circle,#000 0,#0008 18%,transparent 42%);mask:radial-gradient(circle,#000 0,#0008 18%,transparent 42%);animation:rays 120s linear infinite}
+.bk{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .hero::after{content:"";position:absolute;z-index:-1;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,#1e0b3333)}
 @keyframes rays{to{transform:rotate(360deg)}}
 .hhead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:end;padding:38px 0 6px}
@@ -94,7 +95,7 @@ button.stop:hover .c,button.stop:focus-visible .c{transform:translateY(-5px)}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes glow{50%{box-shadow:0 0 0 16px #ffffff14,0 0 90px #ffd36ecc}}
 </style>
-<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT"><div class="in">
+<div class="intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introT"><canvas class="bk" aria-hidden="true"></canvas><div class="in">
  <img class="moe" src="moe.png" alt="شعار وزارة التعليم">
  <div class="bulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div>
  <h2 id="introT">من الفكرة إلى الأثر</h2>
@@ -113,7 +114,7 @@ document.getElementById('introGo').addEventListener('click',()=>done(true));
 document.getElementById('introSkip').addEventListener('click',()=>done(false));
 }
 </script>
-<header class="hero">
+<header class="hero"><canvas class="bk" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="top"><img class="moe" src="moe.png" alt="شعار وزارة التعليم" width="458" height="239"><span class="org"><b>الإدارة العامة للتعليم بمنطقة جازان</b>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز</span><button class="inst" id="inst" type="button" hidden><img src="icon-192.png" alt="" width="28" height="28">تثبيت كتطبيق</button></div>
   <div class="hhead">
@@ -313,6 +314,27 @@ b.addEventListener('click',()=>{on=!on;show();if(on)play();else{clearInterval(ra
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&on&&!a.paused){a.pause();held=true}},true);
 const back=e=>{if(e.target.tagName==='VIDEO'&&held){held=false;if(on)play()}};
 document.addEventListener('vid-page',()=>{if(on&&!a.paused){a.pause();held=true}});document.addEventListener('dv-change',()=>{if(held){held=false;if(on)play()}});document.addEventListener('pause',back,true);document.addEventListener('ended',back,true);
+}
+</script>
+<script>
+{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,COL=['255,247,214','236,255,224','246,230,255','255,255,255'];
+for(const cv of document.querySelectorAll('canvas.bk')){
+ const ctx=cv.getContext('2d');let W=0,H=0,vis=true,P=[];
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+ const mk=()=>({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*34,vy:-(0.08+Math.random()*0.25),vx:(Math.random()-0.5)*0.12,a:0.08+Math.random()*0.22,ph:Math.random()*6.28,c:COL[Math.floor(Math.random()*COL.length)]});
+ size();P=Array.from({length:Math.round(Math.min(46,Math.max(18,W/30)))},mk);
+ new ResizeObserver(()=>{size()}).observe(cv);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+ const draw=t=>{
+  if(vis&&W){ctx.clearRect(0,0,W,H);
+   for(const p of P){const tw=0.6+0.4*Math.sin(t/1600+p.ph),g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+    g.addColorStop(0,`rgba(${p.c},${(p.a*tw).toFixed(3)})`);g.addColorStop(0.6,`rgba(${p.c},${(p.a*tw*0.45).toFixed(3)})`);g.addColorStop(1,`rgba(${p.c},0)`);
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.2832);ctx.fill();
+    if(!rm){p.y+=p.vy;p.x+=p.vx;if(p.y<-p.r){p.y=H+p.r;p.x=Math.random()*W}}}}
+  if(!rm)requestAnimationFrame(draw)};
+ requestAnimationFrame(draw);
+}
 }
 </script>
 <script>
