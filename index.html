@@ -301,13 +301,13 @@ $('iosX').addEventListener('click',()=>{$('ios').hidden=true});
 .snd .w{opacity:.35}.snd[aria-pressed=true] .w{opacity:1}
 @media(max-width:600px){.snd{width:52px;height:52px;padding:0;justify-content:center}.snd span{display:none}}
 </style>
-<button class="snd" id="snd" type="button" aria-pressed="false" title="صوت ماء هادئ وتغريد عصافير، بلا موسيقى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت الطبيعة</span></button>
+<button class="snd" id="snd" type="button" aria-pressed="false" title="نغمة بيانو هادئة مع مطر خفيف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span id="sndL">صوت هادئ</span></button>
 <audio id="amb" src="ambient.mp3" loop preload="none"></audio>
 <script>
 {
 const a=document.getElementById('amb'),b=document.getElementById('snd'),L=document.getElementById('sndL');
 let on=false,held=false,ramp=null;
-const show=()=>{b.setAttribute('aria-pressed',on);L.textContent=on?'إيقاف الصوت':'صوت الطبيعة'};
+const show=()=>{b.setAttribute('aria-pressed',on);L.textContent=on?'إيقاف الصوت':'صوت هادئ'};
 const fadeIn=()=>{clearInterval(ramp);let v=0;try{a.volume=0}catch(e){};ramp=setInterval(()=>{v=Math.min(0.9,v+0.05);try{a.volume=v}catch(e){};if(v>=0.9)clearInterval(ramp)},70)};
 const play=()=>a.play().then(fadeIn).catch(()=>{on=false;show()});
 b.addEventListener('click',()=>{on=!on;show();if(on)play();else{clearInterval(ramp);a.pause()}});
