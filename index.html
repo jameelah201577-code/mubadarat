@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150c22);--ink:light-dark(#1f1530,#f3eefa);--mute:light-dark(#655a78,#b6a9cc);--line:light-dark(#ebe2f5,#33244a);--card:light-dark(#ffffff,#1d1230);--soft:light-dark(#f7f2fc,#22163a);--deep:#5e2a8c;--deep2:#3d1863;--teal:#5e2a8c;--gold:#ffb35a;--c-lo:#5e2a8c;--c-pd:#2f6fd0;--c-ni:#1f8a4c;--c-lr:#d9532f}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#150c22);--ink:light-dark(#1f1530,#f3eefa);--mute:light-dark(#655a78,#b6a9cc);--line:light-dark(#ebe2f5,#33244a);--card:light-dark(#ffffff,#1d1230);--soft:light-dark(#f7f2fc,#22163a);--deep:#5e2a8c;--deep2:#3d1863;--teal:#5e2a8c;--gold:#ffb35a;--c-lo:#5e2a8c;--c-pd:#2f6fd0;--c-ni:#1f8a4c;--c-lr:#a83a7c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -366,7 +366,7 @@ const I=[
  {k:'fly',s:'lo',f:'fly',np:2,t:'Try to Fly – Learn English and Fly High',w:'شعاع يماني',g:'طالبات المرحلة الابتدائية',d:'من 17/3/1448هـ إلى 15/7/1448هـ',
   x:'منصة لتعليم أساسيات الإنجليزية بثلاث حقائب متدرجة: الحروف والأصوات، ثم تكوين الجمل، ثم العبارات اليومية، بالصور والنطق الصوتي واختبار ذاتي.',
   m:[['3','حقائب تعليمية'],['5','مهارات لغوية']],l:[['فتح منصة المبادرة','https://transcendent-kleicha-db7a8b.netlify.app/']]},
- {k:'istihqaq',s:'pd',f:'istihqaq',np:3,t:'منصة «استحقاق» للتدرب على اختبار الرخصة المهنية (التربوي العام)',w:'جميلة أحمد مسعود الفيفي',g:'المعلمون والمعلمات، بدءًا بمنسوبات المدرسة',d:'من الفصل الدراسي الأول 1448هـ وطوال العام',
+ {k:'istihqaq',s:'pd',cl:'#17775c',f:'istihqaq',np:3,t:'منصة «استحقاق» للتدرب على اختبار الرخصة المهنية (التربوي العام)',w:'جميلة أحمد مسعود الفيفي',g:'المعلمون والمعلمات، بدءًا بمنسوبات المدرسة',d:'من الفصل الدراسي الأول 1448هـ وطوال العام',
   x:'منصة مجانية تعمل من الجوال والحاسب، فيها أسئلة مصنفة على معايير الرخصة المهنية بتغذية راجعة فورية، واختبار تجريبي شامل، وصفحة «أخطائي»، جاءت استجابة لقلة الحاصلات على الرخصة.',
   m:[['1,547','سؤالًا تدريبيًا'],['82','اختبارًا قصيرًا'],['539','زيارة للمنصة'],['80','مرة أداء للاختبارات']],
   o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',vids:[['istihqaq-use','طريقة استخدام المنصة'],['istihqaq-build','كيف بُنيت المنصة؟']],
@@ -413,7 +413,7 @@ function list(){
   if(cur!=='all'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
-   L.map(i=>`<button type="button" class="card" data-k="${i.k}"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${i.vids?' · مقطعان مرئيان':(i.v||i.e)?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
+   L.map(i=>`<button type="button" class="card" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.np===2?'صفحتان':i.np+' صفحات'} من التقرير${i.vids?' · مقطعان مرئيان':(i.v||i.e)?' · مقطع مرئي':''}</span><b>فتح المبادرة ←</b></div></button>`).join('')+`</div></section>`;
  }
  $('list').innerHTML=h||'<p class="none">لا توجد مبادرة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
@@ -426,7 +426,7 @@ function open(k,gesture){
  pages=Array.from({length:i.np},(_,j)=>`${i.f}-${j+1}.jpg`);
  $('ct').textContent=`${n+1} من ${O.length}`;
  $('pv').dataset.k=p.k;$('nx').dataset.k=x.k;
- $('dbody').innerHTML=`<div class="dh" style="--sc:var(${s.c})"><div class="wrap"><span class="lbl">${esc(s.n)}</span><h2 id="dt">${esc(i.t)}</h2>
+ $('dbody').innerHTML=`<div class="dh" style="--sc:${i.cl||`var(${s.c})`}"><div class="wrap"><span class="lbl">${esc(s.n)}</span><h2 id="dt">${esc(i.t)}</h2>
   <div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
   <p class="sum">${esc(i.x)}</p>
   ${i.vids?`<div class="vid" style="margin:0 0 20px"><div class="vt" role="tablist" aria-label="مقاطع المبادرة">${i.vids.map(([f,c],j)=>`<button type="button" role="tab" aria-selected="${j===0}" data-vs="${f}">${esc(c)}</button>`).join('')}</div><video id="vd" controls playsinline preload="metadata" poster="${i.vids[0][0]}.jpg" src="${i.vids[0][0]}.mp4"></video><p>يعمل المقطع الأول مع فتح المبادرة، والثاني بالضغط على اسمه.</p></div>`:''}
@@ -436,7 +436,7 @@ function open(k,gesture){
   ${i.o?`<p class="note">${esc(i.o)}</p>`:''}
   ${i.l?`<div class="links">${i.l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`:''}
  </div></div>
- <div class="wrap pages" style="--sc:var(${s.c})"><h3>تقرير المبادرة وشواهدها</h3><p class="hint">اضغطي على أي صفحة لتكبيرها. الروابط والباركودات الظاهرة في الصفحات تجدينها أزرارًا في أعلى الصفحة.</p>
+ <div class="wrap pages" style="--sc:${i.cl||`var(${s.c})`}"><h3>تقرير المبادرة وشواهدها</h3><p class="hint">اضغطي على أي صفحة لتكبيرها. الروابط والباركودات الظاهرة في الصفحات تجدينها أزرارًا في أعلى الصفحة.</p>
   ${pages.map((u,j)=>`<figure class="pg"><button type="button" data-z="${j}" aria-label="تكبير الصفحة ${j+1}"><img src="${u}" alt="الصفحة ${j+1} من تقرير ${esc(i.t)}" loading="${j<2?'eager':'lazy'}" decoding="async"></button><figcaption>الصفحة ${j+1} من ${i.np}</figcaption></figure>`).join('')}
   <div class="dnav"><button type="button" data-k="${p.k}"><span>المبادرة السابقة</span><b>${esc(p.t)}</b></button><button type="button" data-k="${x.k}"><span>المبادرة التالية</span><b>${esc(x.t)}</b></button></div>
  </div>`;
