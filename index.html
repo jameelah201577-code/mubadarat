@@ -136,6 +136,36 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
 </header>
 
 <style>
+.film{background:radial-gradient(circle at 90% 0%,#b36ee655 0,transparent 45%),linear-gradient(160deg,#2e0f4f,#5a2789 60%,#7d3f6e);color:#fff;padding:34px 0 38px;scroll-margin-top:0}
+.film .wrap{max-width:1080px}
+.film h2{font-size:clamp(26px,4.4vw,40px);text-align:center}.film h2 em{font-style:normal;color:#ffd88a}
+.film .fs{text-align:center;color:#e9dcf7;margin:6px 0 20px}
+.fbox{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:3px solid #ffd88a;box-shadow:0 24px 60px #14002a88}
+.fbox video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fplay{position:absolute;inset:0;display:grid;place-items:end center;padding-bottom:5%;border:0;cursor:pointer;color:#3a1a52;background:linear-gradient(#1b0b3022,#1b0b3088);width:100%}
+.fplay[hidden]{display:none}
+.fplay span{display:inline-flex;align-items:center;gap:12px;min-height:64px;padding:10px 30px;border-radius:99px;background:linear-gradient(140deg,#ffe08a,#ffb35a);font:700 19px "Noto Kufi Arabic",sans-serif;box-shadow:0 14px 34px #1e0b3388;transition:transform .2s}
+.fplay:hover span,.fplay:focus-visible span{transform:scale(1.05)}
+.fplay svg{width:26px;height:26px}
+.film .cr{text-align:center;font-size:12.5px;color:#d6c3ea;margin:12px 0 0}
+@media(max-width:520px){.fplay span{min-height:52px;font-size:16px;padding:8px 22px}}
+</style>
+<section class="film" id="film" aria-labelledby="filmT"><div class="wrap">
+ <h2 id="filmT">مدرستنا... <em>أثرٌ يُصنع</em></h2>
+ <p class="fs">رحلة المدرسة في ثلاث دقائق</p>
+ <div class="fbox"><video id="filmV" playsinline preload="none" poster="film-poster.jpg" aria-label="فيديو مدرستنا أثر يصنع"></video>
+  <button class="fplay" id="filmP" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>شاهد الفيديو</span></button></div>
+ <p class="cr">الموسيقى: <bdi>Hymn to the Dawn – Scott Buckley (CC BY 4.0)</bdi></p>
+</div></section>
+<script>
+{
+const v=document.getElementById('filmV'),p=document.getElementById('filmP'),c=navigator.connection||{};
+p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth*Math.min(3,devicePixelRatio||1)>1000&&!c.saveData&&!/2g|3g/.test(c.effectiveType||''))?'film-hd.mp4':'film.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
+v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film.mp4';v.play().catch(()=>{})}});
+}
+</script>
+
+<style>
 .bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}
 .chips{display:flex;gap:8px;overflow-x:auto;flex:1 1 420px;scrollbar-width:none}
