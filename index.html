@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>من الفكرة إلى الأثر</title>
-<meta name="claude:search" content="معرض رقمي لمبادرات مدرسة للبنات في الفصل الدراسي الأول، مصنفة في أربعة مجالات: رفع نواتج التعلم، والتطوير المهني، والهوية الوطنية والقيم، وحقوق المتعلمين. يتصفح الزائر بطاقات المبادرات ويبحث فيها، ويفتح كل مبادرة ليرى ملخصها وأرقامها وروابطها وصفحات تقريرها كاملة مع التكبير. يشبه كتيب إنجازات مدرسية أو بوابة عرض للمبادرات.">
+<meta name="claude:search" content="معرض رقمي لمبادرات مدرسة للبنات مصنفة في أربعة مجالات: رفع نواتج التعلم، والتطوير المهني، والهوية الوطنية والقيم، وحقوق المتعلمين. يتصفح الزائر بطاقات المبادرات ويبحث فيها، ويفتح كل مبادرة ليرى ملخصها وأرقامها وروابطها وصفحات تقريرها كاملة مع التكبير. يشبه كتيب إنجازات مدرسية أو بوابة عرض للمبادرات.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز بجازان">
 <meta property="og:description" content="من الفكرة إلى الأثر: فيديو المدرسة، والمبادرات النوعية، والشراكات المجتمعية، وأوسمة التميّز – 1448هـ">
-<meta property="og:image" content="https://alanoud-school.pages.dev/og-mauve.jpg">
+<meta property="og:image" content="https://alanoud-school.pages.dev/og-school.jpg">
 <meta property="og:url" content="https://alanoud-school.pages.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,7 +97,7 @@ button.stop:hover .c,button.stop:focus-visible .c{transform:translateY(-5px)}
  <img class="moe" src="moe.png" alt="شعار وزارة التعليم">
  <div class="bulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div>
  <h2 id="introT">من الفكرة إلى الأثر</h2>
- <p>المبادرات النوعية للفصل الدراسي الأول 1448هـ</p>
+ <p>مبادرات · شراكات · أوسمة وتميّز</p>
  <small>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز · جازان</small>
  <button class="go" id="introGo" type="button">ابدأ الرحلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
  <button class="skip" id="introSkip" type="button">الدخول بدون صوت</button>
@@ -117,9 +117,8 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
   <div class="top"><img class="moe" src="moe.png" alt="شعار وزارة التعليم" width="458" height="239"><span class="org"><b>الإدارة العامة للتعليم بمنطقة جازان</b>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز</span><button class="inst" id="inst" type="button" hidden><img src="icon-192.png" alt="" width="28" height="28">تثبيت كتطبيق</button></div>
   <div class="hhead">
    <div>
-    <div class="kick">المبادرات النوعية · الفصل الدراسي الأول 1448هـ</div>
     <h1>من الفكرة <em>إلى الأثر</em></h1>
-    <p class="lead">سبع عشرة مبادرة نفذتها منسوبات المدرسة: كل واحدة بدأت فكرة، وانتهت بأثر تقيسه الأرقام وتشهد له التقارير.</p>
+    <p class="lead">مبادرات وشراكات ومنجزات صنعتها منسوبات المدرسة وطالباتها: كل واحدة بدأت فكرة، وانتهت بأثر.</p>
    </div>
    <div>
     <div class="stats" id="stats"></div>
@@ -202,6 +201,7 @@ main{padding:10px 0 60px}
 main{position:relative;isolation:isolate;min-height:70vh}
 .gh{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0 6px;text-align:center}.gh::before,.gh::after{content:"";flex:1 1 40px;height:2px;background:linear-gradient(90deg,transparent,#ffd88a)}.gh::after{transform:scaleX(-1)}
 .gh h2{font:800 clamp(20px,2.8vw,29px)/1.6 "Noto Kufi Arabic",sans-serif;color:#ffd88a;max-width:74%}
+.ist{max-width:760px;margin:0 auto}
 .gd{text-align:center;color:var(--mute);margin:0 0 20px}
 .card.pc{border-color:#ffd88a4d;box-shadow:0 10px 26px #0005;gap:8px;padding-bottom:20px}.card.pc:hover{border-color:#ffd88a}.card.pc h3{text-align:center;color:#ffe3a6;font-size:20px;margin-top:10px}.card.pc p,.card.pc .t{text-align:center}.card.pc .thb{border-bottom-color:#ffd88a}
 .grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}.grid.gp{gap:22px}
@@ -538,7 +538,8 @@ const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' �
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
 const sec=id=>S.find(s=>s.id===id),num=n=>'\u200e'+n+'\u200e';
 let cur='in',q='',view='home';
-$('stats').innerHTML=[[IN.length,'مبادرة'],[SN.length,'مجالات'],[IN.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[IN.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+const SI=[[IN.length,'مبادرة'],[SN.length,'مجالات'],[IN.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[IN.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']],stat=A=>A.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('stats').innerHTML=stat([[IN.length,'مبادرة'],[I.filter(i=>i.s==='pt').length,'شراكة مجتمعية'],[I.filter(i=>i.s==='aw').length,'وسامًا ومنجزًا'],['5445','ساعة تطوعية']]);
 $('journey').innerHTML=`<div class="stop end"><span class="c">${svg('idea')}</span><div><b>الفكرة</b><span>من حاجة رأتها المعلمة</span></div></div>`+
  SN.map(s=>`<button type="button" class="stop" data-s="${s.id}" style="--sc:var(${s.c})"><span class="c">${svg(s.id)}</span><div><b>${esc(s.n)}</b><span>${cnt(I.filter(i=>i.s===s.id).length)}</span></div></button>`).join('')+
  `<div class="stop end"><span class="c">${svg('impact')}</span><div><b>الأثر</b><span>أرقام وشواهد موثقة</span></div></div>`;
@@ -562,11 +563,13 @@ function list(){
  let h='';
  if(view==='pt')h=`<p class="gd" style="margin-top:26px">${esc(sec('pt').d)}</p><div class="grid gp">${I.filter(i=>i.s==='pt').map(cardP).join('')}</div>`;
  else if(view==='aw')h=GA.map(([g,n,d])=>`<section><div class="gh"><h2>${n}</h2></div><p class="gd">${d}</p><div class="grid gp${g===2?' g2':''}">${I.filter(i=>i.s==='aw'&&(i.gr||1)===g).sort((a,b)=>AO.indexOf(b.k)-AO.indexOf(a.k)).map(cardP).join('')}</div></section>`).join('');
- else for(const s of SN){
+ else{
+ if(cur==='in'&&!q)h=`<div class="gh"><h2>المبادرات النوعية</h2></div><p class="gd">سبع عشرة مبادرة نفذتها منسوبات المدرسة: كل واحدة بدأت فكرة، وانتهت بأثر تقيسه الأرقام وتشهد له التقارير.</p><div class="stats ist">${stat(SI)}</div>`;
+ for(const s of SN){
   if(cur!=='in'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+L.map(i=>cardI(i)).join('')+`</div></section>`;
- }
+ }}
  $('list').innerHTML=h||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
 const order=()=>S.flatMap(s=>I.filter(i=>i.s===s.id));
