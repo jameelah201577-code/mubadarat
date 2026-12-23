@@ -2,4 +2,4 @@
 
 مبادرات الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز – الفصل الدراسي الأول 1448هـ.
 
-رابط الموقع: https://jameelah201577-code.github.io/mubadarat/
+رابط الموقع: https://jameelah201577-code.github.io/alanoud-school/
