@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--c-pt:#8b4a9c;color-scheme:dark;--bg:light-dark(#ffffff,#150c22);--ink:light-dark(#1f1530,#f3eefa);--mute:light-dark(#655a78,#b6a9cc);--line:light-dark(#ebe2f5,#33244a);--card:light-dark(#ffffff,#1d1230);--soft:light-dark(#f7f2fc,#22163a);--deep:#5e2a8c;--deep2:#3d1863;--teal:#5e2a8c;--gold:#ffb35a;--c-lo:#5e2a8c;--c-pd:#7d3f6e;--c-ni:#1f8a4c;--c-lr:#a83a7c}
+:root{--c-pt:#8b4a9c;--c-aw:#93407f;color-scheme:dark;--bg:light-dark(#ffffff,#150c22);--ink:light-dark(#1f1530,#f3eefa);--mute:light-dark(#655a78,#b6a9cc);--line:light-dark(#ebe2f5,#33244a);--card:light-dark(#ffffff,#1d1230);--soft:light-dark(#f7f2fc,#22163a);--deep:#5e2a8c;--deep2:#3d1863;--teal:#5e2a8c;--gold:#ffb35a;--c-lo:#5e2a8c;--c-pd:#7d3f6e;--c-ni:#1f8a4c;--c-lr:#a83a7c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
@@ -178,7 +178,7 @@ v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film.mp4';v.pla
 <nav class="bar" aria-label="تصفية المبادرات">
  <div class="wrap">
   <div class="chips" id="chips" role="group" aria-label="المجالات"></div>
-  <label class="srch"><span hidden>ابحثي في المبادرات</span><input id="q" type="search" placeholder="ابحثي باسم المبادرة أو المعلمة…" autocomplete="off"></label>
+  <label class="srch"><span hidden>ابحثي في المبادرات</span><input id="q" type="search" placeholder="ابحثي في المنصة…" autocomplete="off"></label>
  </div>
 </nav>
 
@@ -196,6 +196,7 @@ main{position:relative;isolation:isolate}
 .card{display:flex;flex-direction:column;text-align:start;gap:10px;padding:18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #5e2a8c22}
 .card .lbl{align-self:flex-start}
+.card.ph{padding:0 0 16px;overflow:hidden}.card.ph>:not(.thb){margin-inline:18px}.thb{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:3px solid var(--sc)}.card.ph .cf{margin-top:auto}.card.ph .nums{margin-top:0}
 .card h3{font-size:19px;color:var(--ink)}
 .card .t{font-size:14px;color:var(--mute)}
 .card p{margin:0;font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -271,10 +272,10 @@ footer .cr{flex-basis:100%;font-size:12.5px;color:#d9c8ee}footer .cr a{color:#ff
 </style>
 <section class="dv" id="dv" hidden aria-modal="true" role="dialog" aria-labelledby="dt">
  <div class="dbar"><div class="wrap">
-  <button id="back" type="button">→ كل المبادرات</button>
+  <button id="back" type="button">→ الرجوع للمنصة</button>
   <span class="ct" id="ct"></span>
-  <button id="pv" type="button" aria-label="المبادرة السابقة">›</button>
-  <button id="nx" type="button" aria-label="المبادرة التالية">‹</button>
+  <button id="pv" type="button" aria-label="السابق">›</button>
+  <button id="nx" type="button" aria-label="التالي">‹</button>
  </div></div>
  <div id="dbody"></div>
 </section>
@@ -378,7 +379,8 @@ const S=[
  {id:'pd',n:'التطوير المهني والتمكين الرقمي',c:'--c-pd',d:'تمكين للمعلمات والطالبات: منصة للتدرب على الرخصة المهنية، وورش رقمية تقدمها الطالبات لزميلاتهن.'},
  {id:'ni',n:'الهوية الوطنية والقيم',c:'--c-ni',d:'اعتزاز بالوطن ودعم لجنوده المرابطين، وقيم النزاهة والأمانة تمارسها الطالبات بأعمالهن.'},
  {id:'lr',n:'حقوق المتعلمين',c:'--c-lr',d:'بيئة مدرسية آمنة مطمئنة تحفظ حق الطالبة في الأمان النفسي والتعبير عن مشاعرها، بشراكة الأسرة.'},
- {id:'pt',n:'شراكات وأثر مجتمعي',c:'--c-pt',d:'شراكات المدرسة مع المجتمع، تنفذها منسوبات المدرسة وطالباتها، وتترك أثرًا يتجاوز أسوارها.'}
+ {id:'pt',n:'شراكات وأثر مجتمعي',c:'--c-pt',d:'شراكات المدرسة مع المجتمع، تنفذها منسوبات المدرسة وطالباتها، وتترك أثرًا يتجاوز أسوارها.'},
+ {id:'aw',n:'أوسمة وتميّز',c:'--c-aw',d:'أوسمة المدرسة ومنجزات طالباتها في الموهبة والمسابقات، وتكريم منسوباتها وترقياتهن.'}
 ];
 const I=[
  {k:'timss',s:'lo',f:'timss',np:5,t:'رحلتي إلى التميز في TIMSS الرياضيات 2027',w:'نسيم محمد الشريف',g:'طالبات الصف الثاني المتوسط',d:'الفصل الدراسي الأول 1448هـ، وتستمر حتى مارس 2027م',
@@ -442,9 +444,59 @@ const I=[
   x:'منصة للطمأنينة النفسية برسائل إيجابية، وحائط «صوتي بطمأنينة» تعبّر فيه الطالبات عن مشاعرهن، ورحلة تفاعلية من ست محطات، ورسائل دعم من أولياء الأمور.',
   m:[['101','طالبة مشاركة'],['40','ولي أمر'],['141','شهادة مشاركة'],['141','جملة في الحائط']],
   o:'حتى مساء 13 رجب 1448هـ الموافق 22 ديسمبر 2026م.',l:[['فتح منصة «اطمئن»','https://maharatmob.com/itmaen?c=T63636']]},
- {k:'shuaa',s:'pt',f:'shuaa',np:1,vf:'shuaa',t:'معًا نتعلّم – زيارة برنامج التربية الفكرية بالابتدائية الأولى',w:'شعاع يماني، شذى طواشي، شريفة فواز',g:'طالبات المدرسة وطالبات التربية الفكرية',d:'يوم واحد',
+ {k:'shuaa',s:'pt',f:'shuaa',th:'th-shuaa.jpg',ps:['shuaa-p.jpg','pt-inclusion.jpg'],np:2,vf:'shuaa',t:'معًا نتعلّم – زيارة برنامج التربية الفكرية بالابتدائية الأولى',w:'شعاع يماني، شذى طواشي، شريفة فواز',g:'طالبات المدرسة وطالبات التربية الفكرية',d:'يوم واحد',
   x:'زيارة طالباتنا لطالبات برنامج التربية الفكرية بالابتدائية الأولى بجازان، شاركنهن فيها التلوين والتركيب والألعاب التعليمية، لغرس الاحترام والتعاون والتواصل الإيجابي المباشر.',
-  m:[['27','طالبة مستفيدة'],['يوم','دمج ومشاركة']]}
+  m:[['27','طالبة مستفيدة'],['يوم','دمج ومشاركة']]},
+ {k:'irtiqaa',s:'pt',th:'th-pt-irtiqaa.jpg',ps:['pt-irtiqaa.jpg'],np:1,t:'جمعية ارتقاء',w:'نُفّذ مع المدرسة',g:'',d:'',
+  x:'توفير أجهزة حاسب لمعمل المدرسة في شعبان 1447هـ، وتهيئة قاعة للتدريب بالتقنيات اللازمة، لبيئة تعلم آمنة وجاذبة.',m:[['45','جهاز حاسب']]},
+ {k:'armed-forces',s:'pt',th:'th-pt-armed.jpg',ps:['pt-armed.jpg'],np:1,t:'مستشفى القوات المسلحة بخميس مشيط',w:'نُفّذ مع المدرسة',g:'',d:'',
+  x:'مبادرة تطوعية من المستشفى وفّرت أجهزة قياس السكر والضغط لغرفة التوجيه الصحي بالمدرسة في عام 1448هـ.',m:[]},
+ {k:'chamber',s:'pt',th:'th-pt-chamber.jpg',ps:['pt-chamber.jpg'],np:1,t:'أكاديمية غرفة جازان',w:'نفّذته المدرسة',g:'',d:'',
+  x:'برنامج «مقاومة التغيير» بمقترح من المدرسة: دورة عن بُعد لمنسوبات تعليم جازان، قدّمتها د. جيهان الخضري في شعبان 1447هـ.',m:[['يومان','مدة الدورة']]},
+ {k:'parents',s:'pt',th:'th-pt-parents.jpg',ps:['pt-parents.jpg'],np:1,t:'أولياء الأمور شركاء في الأثر',w:'شراكة أسرية',g:'',d:'',
+  x:'نماذج من تكريم الأسر المشاركة معنا في اليوم العالمي للتطوع واليوم العالمي للأشخاص ذوي الإعاقة.',m:[]},
+ {k:'culture-house',s:'pt',th:'th-pt-culture.jpg',ps:['pt-culture.jpg'],np:1,t:'بيت الثقافة بجازان',w:'نُفّذ مع المدرسة',g:'',d:'',
+  x:'زيارتان تعليميتان: ورشة الفخار في مركز خزفية، واليوم العالمي للتراث في مركز التراث الثقافي، لاعتزاز الطالبات بتراثهن وهويتهن.',m:[['2','زيارتان تعليميتان']]},
+ {k:'green',s:'pt',th:'th-pt-green.jpg',ps:['pt-green.jpg'],np:1,t:'فرع وزارة البيئة والمياه والزراعة',w:'نُفّذ مع المدرسة',g:'',d:'',
+  x:'«السعودية الخضراء»: تشجير فناء المدرسة بمشاركة الطالبات في شوال 1447هـ، لتنمية الوعي البيئي.',m:[]},
+ {k:'health-center',s:'pt',th:'th-pt-health.jpg',ps:['pt-health.jpg'],np:1,t:'مركز صحي مخطط خمسة',w:'نُفّذ مع المدرسة',g:'',d:'',
+  x:'زيارة تثقيفية للتوعية الصحية مع تفعيل اليوم الوطني.',m:[]},
+ {k:'prince-hospital',s:'pt',th:'th-pt-prince.jpg',ps:['pt-prince.jpg'],np:1,t:'مستشفى الأمير محمد بن ناصر بجازان',w:'نفّذته المدرسة',g:'',d:'',
+  x:'زيارة إنسانية للمرضى في اليوم العالمي للسرطان، حملت الورد ورسائل الدعم.',m:[]},
+ {k:'jazan-hospital',s:'pt',th:'th-pt-jazan.jpg',ps:['pt-jazan.jpg'],np:1,t:'مستشفى جازان العام',w:'نفّذته المدرسة',g:'',d:'',
+  x:'زيارة الأطفال المنوّمين ومعايدتهم ومشاركتهم الفرح، لغرس التعاطف مع الآخرين.',m:[]},
+ {k:'hayat',s:'pt',th:'th-pt-hayat.jpg',ps:['pt-hayat.jpg'],np:1,t:'مستشفى الحياة الوطني',w:'نفّذته المدرسة',g:'',d:'',
+  x:'مشاركة تطوعية للطالبات في معرض يوم سرطان الثدي في جمادى الأولى 1447هـ، ببروشورات وبطاقات عن الوقاية والكشف المبكر.',m:[]},
+ {k:'king-fahd',s:'pt',th:'th-pt-fahd-1.jpg',ps:['pt-fahd-1.jpg','pt-fahd-2.jpg'],np:2,t:'جمعية الملك فهد الخيرية النسائية',w:'نفّذته المدرسة',g:'',d:'',
+  x:'برنامجان: «وقت المرح» للأطفال الأيتام، و«الذكاء العاطفي في بيئة العمل» لموظفات الجمعية.',m:[['2','برنامجان']]},
+ {k:'oboor',s:'pt',th:'th-pt-oboor.jpg',ps:['pt-oboor.jpg'],np:1,t:'مركز عبور للرعاية النهارية',w:'نفّذته المدرسة',g:'',d:'',
+  x:'زيارة ميدانية وبرنامج تربوي نفّذه التوجيه الطلابي في شوال 1447هـ.',m:[]},
+ {k:'wisam',s:'aw',th:'th-aw-wisam.jpg',ps:['aw-wisam.jpg'],np:1,t:'وسام التميّز',w:'مسابقة «أقرأ» – 1447هـ',g:'',d:'',
+  x:'شكر وتقدير من الإدارة العامة للتعليم بمنطقة جازان لمنسوبات المدرسة على مشاركتهن الفاعلة والمتميزة، وحصولهن على وسام التميّز.',m:[]},
+ {k:'bronze',s:'aw',th:'th-aw-bronze.jpg',ps:['aw-bronze.jpg'],np:1,t:'وسام التميّز البرونزي',w:'مسابقة «أقرأ» – 2026م',g:'',d:'',
+  x:'الوسام البرونزي في عدد المسجّلين في المسابقة، من قسم النشاط الطلابي بالإدارة العامة للتعليم بمنطقة جازان.',m:[]},
+ {k:'medals',s:'aw',th:'th-aw-medals.jpg',ps:['aw-medals.jpg'],np:1,t:'ميداليات طالباتنا',w:'مسابقة بيبراس وأولمبياد نسمو',g:'',d:'',
+  x:'خمس ميداليات لطالبات المدرسة: ذهبية وفضيتان وبرونزية في بيبراس، وبرونزية في أولمبياد نسمو.',m:[['5','ميداليات'],['3','مكرّمات في نسمو']]},
+ {k:'tasree',s:'aw',th:'th-aw-tasree.jpg',ps:['aw-tasree.jpg'],np:1,t:'التسريع الدراسي',w:'رعاية الموهوبات',g:'',d:'',
+  x:'طالبة اجتازت اختبار التسريع، وانتقلت من الصف الأول المتوسط إلى الصف الثالث المتوسط.',m:[]},
+ {k:'mawhiba',s:'aw',th:'th-aw-mawhiba.jpg',ps:['aw-mawhiba.jpg'],np:1,t:'اجتياز مقياس موهبة',w:'البرنامج الوطني للكشف عن الموهوبين',g:'',d:'',
+  x:'طالبتان اجتازتا مقياس موهبة، وتكريم أربع طالبات ضمن البرنامج الوطني.',m:[['2','اجتازتا المقياس'],['4','مكرّمات']]},
+ {k:'ibdaa',s:'aw',th:'th-aw-ibdaa.jpg',ps:['aw-ibdaa.jpg'],np:1,t:'أولمبياد الموهبة الوطني «إبداع»',w:'مشاريع علمية من إعداد طالباتنا',g:'',d:'',
+  x:'طالبات أعددن مشاريعهن العلمية ورفعنها، وأخريات بادرن بالتسجيل في الأولمبياد.',m:[['5','رفعن مشاريعهن']]},
+ {k:'saif',s:'aw',th:'th-aw-saif.jpg',ps:['aw-saif.jpg'],np:1,t:'مسابقة الأمن والابتكار العالمية «سيف»',w:'مشاركة طالباتنا خارج المدرسة',g:'',d:'',
+  x:'ست طالبات رفعن مشاريعهن في مسابقة عالمية تجمع الابتكار والأمن والسلامة.',m:[['6','طالبات']]},
+ {k:'quran',s:'aw',th:'th-aw-quran.jpg',ps:['aw-quran.jpg'],np:1,t:'مسابقة القرآن الكريم',w:'المتوسطة الخامسة بجازان',g:'',d:'',
+  x:'طالبتان مرشّحتان للاختبار الحضوري على مستوى المنطقة: في فرع حفظ عشرة أجزاء، وفرع حفظ جزء النبأ.',m:[['2','مرشّحتان']]},
+ {k:'volunteer',s:'aw',th:'th-aw-volunteer.jpg',ps:['aw-volunteer.jpg'],np:1,t:'العمل التطوعي',w:'نغرس العطاء... ونحقق أثرًا',g:'',d:'',
+  x:'فرص تطوعية شارك فيها متطوعون ومتطوعات، وأثمرت آلاف الساعات في خدمة المجتمع.',m:[['5445','ساعة تطوعية'],['155','متطوعًا ومتطوعة'],['13','فرصة تطوعية']]},
+ {k:'takreem',s:'aw',th:'th-aw-takreem.jpg',ps:['aw-takreem.jpg'],np:1,t:'تكريم من ترعى الموهبة',w:'المعلمات والموجهات الطلابيات',g:'',d:'',
+  x:'تقدير لجهود المعلمات في تدريب الطالبات لأولمبياد نسمو، وجهود الموجهات الطلابيات في التسجيل.',m:[]},
+ {k:'tafawwuq',s:'aw',th:'th-aw-tafawwuq.jpg',ps:['aw-tafawwuq.jpg'],np:1,t:'تكريم المتفوقات دراسيًا',w:'من المعلمات ورائدات الصفوف',g:'',d:'',
+  x:'شهادات وهدايا لمتفوقات الرياضيات في ثانوية العنود، ومتفوقات الصف الخامس.',m:[]},
+ {k:'promo',s:'aw',th:'th-aw-promo.jpg',ps:['aw-promo.jpg'],np:1,t:'مبروك الترقية',w:'ترقيات معلمات المدرسة',g:'',d:'',
+  x:'ترقيات في الرتب المهنية: إلى رتبة خبير، وإلى رتبة متقدم.',m:[['4','ترقيات']]},
+ {k:'culture',s:'aw',th:'th-aw-culture-1.jpg',ps:['aw-culture-1.jpg','aw-culture-2.jpg','aw-culture-3.jpg','aw-culture-4.jpg'],np:4,t:'الثقافة المؤسسية',w:'بيئة تُرحّب وتُقدّر',g:'',d:'',
+  x:'فنجان ترحيب بالمعلمات الجديدات، واستقبال معلمة اللغة الصينية، والاحتفاء بيوم المعلم ويوم الإداري.',m:[]}
 ];
 const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
  lo:'<path d="M3 5.5C5 4.5 8 4.5 12 6c4-1.5 7-1.5 9-.5V19c-2-1-5-1-9 .5-4-1.5-7-1.5-9-.5z"/><path d="M12 6v13.5"/>',
@@ -452,10 +504,12 @@ const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.
  ni:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
  lr:'<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M12 15.5l-2.6-2.5a1.7 1.7 0 0 1 2.6-2.2 1.7 1.7 0 0 1 2.6 2.2z"/>',
  pt:'<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c0-3.3 2.4-5.5 5.5-5.5s5.5 2.2 5.5 5.5"/><path d="M15 14c3.4-.6 6.5 1.4 6.5 5"/>',
+ aw:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.6L17 21l-1.5-7.5"/><path d="M12 6.6l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7L9.500 8.400l1.700-.2z"/>',
  impact:'<path d="M12 21v-8"/><path d="M12 13c0-3 2-5 6-5 0 3-2 5-6 5z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/><path d="M7 21h10"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const IN=I.filter(i=>i.s!=='pt'),SN=S.filter(s=>s.id!=='pt');
+const XT=['pt','aw'],ex=i=>XT.includes(i.s),IN=I.filter(i=>!ex(i)),SN=S.filter(s=>!XT.includes(s.id));
+const pcnt=n=>n===1?'شراكة واحدة':n===2?'شراكتان':n<11?n+' شراكات':n+' شراكة',acnt=n=>n===1?'منجز واحد':n===2?'منجزان':n<11?n+' منجزات':n+' منجزًا',pan=n=>n===1?'لوحة مصورة':n===2?'لوحتان':n+' لوحات';
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
 const sec=id=>S.find(s=>s.id===id),num=n=>'\u200e'+n+'\u200e';
@@ -466,7 +520,7 @@ $('journey').innerHTML=`<div class="stop end"><span class="c">${svg('idea')}</sp
  `<div class="stop end"><span class="c">${svg('impact')}</span><div><b>الأثر</b><span>أرقام وشواهد موثقة</span></div></div>`;
 $('journey').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(!b)return;cur=b.dataset.s;chips();list();window.scrollTo({top:$('list').offsetTop-80,behavior:'smooth'})});
 function chips(){
- $('chips').innerHTML=[{id:'all',n:'كل المبادرات'},...S].map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${cur===s.id}">${esc(s.n)}<small>${s.id==='all'?IN.length:I.filter(i=>i.s===s.id).length}</small></button>`).join('');
+ $('chips').innerHTML=[{id:'all',n:'الكل'},...S].map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${cur===s.id}">${esc(s.n)}<small>${s.id==='all'?I.length:I.filter(i=>i.s===s.id).length}</small></button>`).join('');
 }
 const hit=i=>!q||[i.t,i.w,i.x,i.g,sec(i.s).n].join(' ').includes(q);
 function list(){
@@ -474,10 +528,10 @@ function list(){
  for(const s of S){
   if(cur!=='all'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
-  h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${s.id==='pt'?(L.length===1?'شراكة واحدة':L.length+' شراكات'):cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
-   L.map(i=>`<button type="button" class="card" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p><div class="nums">${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}</div><div class="cf"><span>${i.s==='pt'?'لوحة مصورة':(i.np===2?'صفحتان':i.np+' صفحات')+' من التقرير'}${i.vids?' · مقطعان مرئيان':(i.v||i.vf||i.e)?' · مقطع مرئي':''}</span><b>${i.s==='pt'?'فتح الشراكة':'فتح المبادرة'} ←</b></div></button>`).join('')+`</div></section>`;
+  h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${s.id==='pt'?pcnt(L.length):s.id==='aw'?acnt(L.length):cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
+   L.map(i=>`<button type="button" class="card${ex(i)?' ph':''}" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}>${i.th?`<img class="thb" src="${i.th}" alt="" loading="lazy" decoding="async" width="720" height="405">`:`<span class="lbl">${esc(s.n)}</span>`}<h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p>${ex(i)&&!i.m.length?'':`<div class="nums">`}${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}${ex(i)&&!i.m.length?'':'</div>'}<div class="cf"><span>${ex(i)?pan(i.ps.length):(i.np===2?'صفحتان':i.np+' صفحات')+' من التقرير'}${i.vids?' · مقطعان مرئيان':(i.v||i.vf||i.e)?' · مقطع مرئي':''}</span><b>${i.s==='pt'?'فتح الشراكة':i.s==='aw'?'فتح المنجز':'فتح المبادرة'} ←</b></div></button>`).join('')+`</div></section>`;
  }
- $('list').innerHTML=h||'<p class="none">لا توجد مبادرة بهذا الاسم. جرّبي كلمة أخرى.</p>';
+ $('list').innerHTML=h||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
 const order=()=>S.flatMap(s=>I.filter(i=>i.s===s.id));
 let pages=[],zi=0;
@@ -485,23 +539,23 @@ function open(k,gesture){
  const O=order(),n=O.findIndex(i=>i.k===k); if(n<0)return close(true);
  const i=O[n],s=sec(i.s),p=O[(n-1+O.length)%O.length],x=O[(n+1)%O.length];
  {const ov=$('vd');if(ov)ov.pause();document.dispatchEvent(new Event('dv-change'))}
- pages=i.s==='pt'?['shuaa-p.jpg']:Array.from({length:i.np},(_,j)=>`${i.f}-${j+1}.jpg`);
- $('ct').textContent=i.s==='pt'?'شراكة مجتمعية':`${n+1} من ${IN.length}`;
+ pages=i.ps?i.ps:Array.from({length:i.np},(_,j)=>`${i.f}-${j+1}.jpg`);
+ $('ct').textContent=i.s==='pt'?'شراكة مجتمعية':i.s==='aw'?'أوسمة وتميّز':`${n+1} من ${IN.length}`;
  $('pv').dataset.k=p.k;$('nx').dataset.k=x.k;
  $('dbody').innerHTML=`<div class="dh" style="--sc:${i.cl||`var(${s.c})`}"><div class="wrap"><span class="lbl">${esc(s.n)}</span><h2 id="dt">${esc(i.t)}</h2>
-  <div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
+  <div class="meta">${!i.g?`<div><span>${i.s==='pt'?'الشراكة':'المجال'}</span>${esc(i.w)}</div></div>`:`<div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>`}
   <p class="sum">${esc(i.x)}</p>
   ${i.vids?`<div class="vid" style="margin:0 0 20px"><div class="vt" role="tablist" aria-label="مقاطع المبادرة">${i.vids.map(([f,c],j)=>`<button type="button" role="tab" aria-selected="${j===0}" data-vs="${f}">${esc(c)}</button>`).join('')}</div><video id="vd" controls playsinline preload="metadata" poster="${i.vids[0][0]}.jpg" src="${i.vids[0][0]}.mp4"></video><p>يعمل المقطع الأول مع فتح المبادرة، والثاني بالضغط على اسمه.</p></div>`:''}
   ${i.e?(framed?`<div class="vid" style="margin:0 0 20px"><a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a></div>`:`<div class="vid" style="margin:0 0 20px"><div class="frame"><iframe src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe></div><p>${esc(i.ec)}</p></div>`):''}
   ${i.vf?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="${i.vf}.jpg" src="${i.vf}-2.mp4"></video><p>مقطع الزيارة يعمل مع فتح الصفحة.</p></div>`:''}
   ${i.v?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="yamal-poster.jpg" src="yamal.mp4"></video><p>مقطع «يا مال العز» يعمل مع فتح المبادرة.</p></div>`:''}
-  <div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>
+  ${i.m.length?`<div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}
   ${i.o?`<p class="note">${esc(i.o)}</p>`:''}
   ${i.l?`<div class="links">${i.l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`:''}
  </div></div>
- <div class="wrap pages" style="--sc:${i.cl||`var(${s.c})`}"><h3>${i.s==='pt'?'صور الشراكة':'تقرير المبادرة وشواهدها'}</h3><p class="hint">${i.s==='pt'?'اضغطي على اللوحة لتكبيرها.':'اضغطي على أي صفحة لتكبيرها. الروابط والباركودات الظاهرة في الصفحات تجدينها أزرارًا في أعلى الصفحة.'}</p>
-  ${pages.map((u,j)=>`<figure class="pg${i.s==='pt'?' wd':''}"><button type="button" data-z="${j}" aria-label="تكبير الصفحة ${j+1}"><img src="${u}" alt="الصفحة ${j+1} من تقرير ${esc(i.t)}" loading="${j<2?'eager':'lazy'}" decoding="async"></button>${i.s==='pt'?'':`<figcaption>الصفحة ${j+1} من ${i.np}</figcaption>`}</figure>`).join('')}
-  <div class="dnav"><button type="button" data-k="${p.k}"><span>المبادرة السابقة</span><b>${esc(p.t)}</b></button><button type="button" data-k="${x.k}"><span>المبادرة التالية</span><b>${esc(x.t)}</b></button></div>
+ <div class="wrap pages" style="--sc:${i.cl||`var(${s.c})`}"><h3>${i.s==='pt'?'صور الشراكة':i.s==='aw'?'لوحة المنجز':'تقرير المبادرة وشواهدها'}</h3><p class="hint">${ex(i)?'اضغطي على اللوحة لتكبيرها.':'اضغطي على أي صفحة لتكبيرها. الروابط والباركودات الظاهرة في الصفحات تجدينها أزرارًا في أعلى الصفحة.'}</p>
+  ${pages.map((u,j)=>`<figure class="pg${ex(i)?' wd':''}"><button type="button" data-z="${j}" aria-label="تكبير الصفحة ${j+1}"><img src="${u}" alt="${ex(i)?'لوحة':'الصفحة '+(j+1)+' من تقرير'} ${esc(i.t)}" loading="${j<2?'eager':'lazy'}" decoding="async"></button>${ex(i)?'':`<figcaption>الصفحة ${j+1} من ${i.np}</figcaption>`}</figure>`).join('')}
+  <div class="dnav"><button type="button" data-k="${p.k}"><span>السابق</span><b>${esc(p.t)}</b></button><button type="button" data-k="${x.k}"><span>التالي</span><b>${esc(x.t)}</b></button></div>
  </div>`;
  const d=$('dv'); d.hidden=false; d.scrollTop=0; document.body.style.overflow='hidden';
  if(location.hash!=='#'+k)history.pushState(null,'','#'+k);
