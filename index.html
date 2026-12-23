@@ -15,7 +15,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز بجازان">
-<meta property="og:description" content="من الفكرة إلى الأثر: فيديو المدرسة، والمبادرات النوعية، والشراكات المجتمعية، وأوسمة التميّز – 1448هـ">
+<meta property="og:description" content="من الفكرة إلى الأثر: فيديو المدرسة، والمبادرات النوعية، والشراكات المجتمعية، وأوسمة التميّز – ١٤٤٨هـ">
 <meta property="og:image" content="https://alanoud-school.pages.dev/og-school.jpg">
 <meta property="og:url" content="https://alanoud-school.pages.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,24 +107,21 @@ button.stop:hover .c,button.stop:focus-visible .c{transform:translateY(-5px)}
 const o=document.getElementById('intro');let seen=false;
 try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
 if(!seen&&!location.hash){o.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>document.getElementById('introGo').focus(),300)}
-const done=snd=>{try{sessionStorage.setItem('introSeen','1')}catch(e){};o.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>{o.hidden=true},750);if(snd){const b=document.getElementById('snd');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}};
+const done=snd=>{try{sessionStorage.setItem('introSeen','1')}catch(e){};o.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>{o.hidden=true},750);setTimeout(()=>dispatchEvent(new Event('intro-done')),250);if(snd){const b=document.getElementById('snd');if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}};
 document.getElementById('introGo').addEventListener('click',()=>done(true));
 document.getElementById('introSkip').addEventListener('click',()=>done(false));
 }
 </script>
-<header class="hero"><canvas class="bk" aria-hidden="true"></canvas>
+<header class="hero" id="hero"><canvas id="tree" aria-hidden="true"></canvas>
  <div class="wrap">
   <div class="top"><img class="moe" src="moe.png" alt="شعار وزارة التعليم" width="458" height="239"><span class="org"><b>الإدارة العامة للتعليم بمنطقة جازان</b>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز</span><button class="inst" id="inst" type="button" hidden><img src="icon-192.png" alt="" width="28" height="28">تثبيت كتطبيق</button></div>
-  <div class="hhead">
-   <div>
-    <h1>من الفكرة <em>إلى الأثر</em></h1>
-    <p class="lead">مبادرات وشراكات ومنجزات صنعتها منسوبات المدرسة وطالباتها: كل واحدة بدأت فكرة، وانتهت بأثر.</p>
-   </div>
-   <div>
-    <div class="stats" id="stats"></div>
-   </div>
+  <div class="ht">
+   <h1>من الفكرة <em>إلى الأثر</em></h1>
+   <p class="lead">فكرةٌ زرعناها في مدرستنا، فكبرت وأثمرت.</p>
+   <p class="hint">اضغطي أي ثمرة لتري حكايتها</p>
   </div>
  </div>
+ <div id="grove"><div id="fruits" role="group" aria-label="منجزات المدرسة"></div></div>
 </header>
 
 <style>
@@ -158,8 +155,8 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
 <script>
 {
 const v=document.getElementById('filmV'),p=document.getElementById('filmP'),c=navigator.connection||{};
-p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd4.mp4':'film4.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
-v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film4.mp4';v.play().catch(()=>{})}});
+p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd5.mp4':'film5.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
+v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film5.mp4';v.play().catch(()=>{})}});
 v.addEventListener('ended',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}catch(e){}
  setTimeout(()=>document.getElementById('doors').scrollIntoView({behavior:'smooth',block:'center'}),500)});
 }
@@ -183,6 +180,24 @@ body:not([data-v=home]) .hero,body:not([data-v=home]) .film{display:none}
 @media(max-width:700px){.pt1{font-size:18px}.srch{display:none}.chips button{min-height:40px;padding:4px 14px;font-size:14px}}
 .srch{flex:1 1 240px;position:relative}
 .srch input{width:100%;min-height:44px;font-size:16px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+
+/* شجرة الأثر */
+.hero{background:#4a1f78;min-height:clamp(660px,100svh,900px)}.hero::before,.hero::after{display:none}
+#tree{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y}
+.hero>.wrap{position:relative;z-index:2;pointer-events:none}.hero>.wrap button{pointer-events:auto}
+#grove{position:absolute;left:0;top:96px;bottom:74px;width:63%}#fruits{position:absolute;inset:0;z-index:3;pointer-events:none}
+.ht{width:35%;padding-top:clamp(70px,17vh,170px)}.ht h1{font-size:clamp(44px,5.6vw,78px)!important;line-height:1.3!important;text-shadow:0 4px 24px #1c0a3899}.ht h1 em{display:block;color:#ffe3a6}
+.ht .lead{font-size:clamp(18px,1.7vw,22px);line-height:1.8;color:#fff;margin:14px 0 0;max-width:22em;text-wrap:balance;text-shadow:0 2px 12px #1c0a38}
+.ht .hint{display:inline-block;margin:20px 0 0;padding:8px 18px;border-radius:99px;background:#1c0a3880;border:1px solid #ffd88a77;color:#ffe3a6;font-size:15.5px;font-weight:600}
+.fr{position:absolute;visibility:hidden;width:124px;height:124px;padding:10px 6px 0;border:0;border-radius:50%;pointer-events:auto;cursor:pointer;color:#3b1652;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translate(-50%,-50%) scale(0);transform-origin:50% -10%;will-change:transform;-webkit-tap-highlight-color:transparent;box-shadow:inset -10px -14px 26px #b0702a88,inset 8px 10px 18px #ffffffaa,0 14px 28px #1c0a3877,0 0 34px #ffdf8a66;background:radial-gradient(circle at 34% 28%,#fffbe6 0,#ffe7a0 34%,#f3bd55 78%,#dd9a3c)}
+.fr.f1{background:radial-gradient(circle at 34% 28%,#fff5f5 0,#ffd3dc 34%,#f39ab4 78%,#d9779b);box-shadow:inset -10px -14px 26px #a8456f77,inset 8px 10px 18px #ffffffaa,0 14px 28px #1c0a3877,0 0 34px #ffb3cf66}
+.fr.f2{background:radial-gradient(circle at 34% 28%,#fffdf0 0,#efe0ff 34%,#cda4f0 78%,#a877d6);box-shadow:inset -10px -14px 26px #6a3fa077,inset 8px 10px 18px #ffffffaa,0 14px 28px #1c0a3877,0 0 34px #d9b8ff66}
+.fr svg{position:absolute;top:-22px;left:50%;width:56px;margin-left:-28px;overflow:visible}
+.fr b{font:800 37px/1.15 "Noto Kufi Arabic",sans-serif}.fr span{font-size:14.5px;font-weight:700;line-height:1.3;max-width:88px;text-align:center}
+.fr:hover{filter:brightness(1.08) saturate(1.1)}.fr:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media(max-width:899px){.hero{min-height:0;padding-bottom:0}.hero .top{padding-bottom:10px}.ht{width:auto;text-align:center;padding-top:16px}.ht h1{font-size:clamp(36px,10.500vw,56px)!important}.ht h1 em{display:inline}.ht .lead{margin:6px auto 0;font-size:17px;line-height:1.6}.ht .hint{margin-top:12px;font-size:14px;padding:6px 14px}
+ #grove{position:relative;top:auto;bottom:auto;width:100%;max-width:560px;margin:14px auto 0;height:clamp(500px,66svh,600px)}
+ .fr{width:104px;height:104px;padding-top:8px}.fr b{font-size:29px}.fr span{font-size:12.5px;max-width:80px}.fr svg{width:46px;margin-left:-23px;top:-18px}}
 </style>
 <nav class="bar" id="bar" aria-label="القسم">
  <div class="wrap">
@@ -205,11 +220,6 @@ main{position:relative;isolation:isolate;min-height:70vh}
 .jp .journey{padding:26px 0 24px}.jp .journey::before{top:68px}
 @media(max-width:700px){.jp{padding:0 8px}.jp .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;padding:18px 0}.jp .journey::before{display:none}.jp .stop{flex-direction:column;align-items:center;text-align:center;gap:6px}.jp .stop .c{width:58px;height:58px;box-shadow:0 0 0 5px #ffffff26}.jp .stop .c svg{width:28px;height:28px}.jp .stop b{font-size:13.5px}.jp .stop span{font-size:12px}}
 .hero .hhead{display:block;text-align:center;padding-bottom:40px}.hero .lead{margin-inline:auto}
-#stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:30px auto 0;max-width:1120px}
-#stats div{padding:18px 8px 16px;border-radius:20px;border-color:#ffd88a77;background:#ffffff17;text-align:center}
-#stats .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe9b0,#e0a844);color:#4a1f73}#stats .ic svg{width:29px;height:29px}
-#stats b{font-size:clamp(30px,3.6vw,42px);color:#ffe3a6}#stats div>span:last-child{font-size:15.5px;font-weight:600;color:#fff;margin-top:4px}
-@media(max-width:900px){#stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){#stats{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}#stats div{padding:14px 6px}}
 .gd{text-align:center;color:var(--mute);margin:0 0 20px}
 .card.pc{border-color:#ffd88a4d;box-shadow:0 10px 26px #0005;gap:8px;padding-bottom:20px}.card.pc:hover{border-color:#ffd88a}.card.pc h3{text-align:center;color:#ffe3a6;font-size:20px;margin-top:10px}.card.pc p,.card.pc .t{text-align:center}.card.pc .thb{border-bottom-color:#ffd88a}
 .grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}.gi{display:grid;gap:24px}
@@ -263,7 +273,7 @@ footer b{color:#fff}
    <div><span>مديرة المدرسة</span><b>فاطمة علي مهدي</b></div>
    <div><span>إعداد: وكيلة الشؤون التعليمية</span><b>جميلة أحمد مسعود الفيفي</b></div>
   </div>
-  <div class="fb"><img src="moe.png" alt="شعار وزارة التعليم"><p><b>من الفكرة إلى الأثر</b><br>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز · 1448هـ <a href="credits" title="حقوق الموسيقى" aria-label="حقوق الموسيقى">©</a></p></div>
+  <div class="fb"><img src="moe.png" alt="شعار وزارة التعليم"><p><b>من الفكرة إلى الأثر</b><br>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز · ١٤٤٨هـ <a href="credits" title="حقوق الموسيقى" aria-label="حقوق الموسيقى">©</a></p></div>
  </div>
 </footer>
 
@@ -374,6 +384,102 @@ for(const cv of document.querySelectorAll('canvas.bk')){
   if(!rm)requestAnimationFrame(draw)};
  requestAnimationFrame(draw);
 }
+}
+</script>
+<script>
+// شجرة الأثر: تنمو من مصباح الفكرة، وثمارها منجزات المدرسة
+function growTree(FR,go){
+ const H=document.getElementById('hero'),cv=document.getElementById('tree'),G=document.getElementById('grove'),box=document.getElementById('fruits'),x=cv.getContext('2d');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=6.283;
+ let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=t=>1-Math.pow(1-cl(t),3),back=t=>{t=cl(t);return 1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)};
+ box.innerHTML=FR.map((f,i)=>`<button type="button" class="fr f${i%3}" data-h="${f.h}" aria-label="${f.a} ${f.l}"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 30C30 18 30 10 33 2" stroke="#6b3f2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M31 18C18 20 8 14 5 4c14-2 24 4 26 14Z" fill="#7fd6a4"/><path d="M32 16c10 1 19-4 23-13-12-2-21 3-23 13Z" fill="#4fb98a"/></svg><b>${f.a}</b><span>${f.l}</span></button>`).join('');
+ const B=[...box.children];
+ // ألوان الأوراق والأزهار
+ const sprite=(c1,c2,fl)=>{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.translate(24,24);
+  if(fl){for(let i=0;i<5;i++){g.rotate(T/5);g.fillStyle=c1;g.beginPath();g.ellipse(0,-11,7.500,11,0,0,T);g.fill()}g.fillStyle=c2;g.beginPath();g.arc(0,0,5,0,T);g.fill()}
+  else{const l=g.createLinearGradient(0,-20,0,20);l.addColorStop(0,c1);l.addColorStop(1,c2);g.fillStyle=l;g.beginPath();g.moveTo(0,-21);g.quadraticCurveTo(15,-4,0,21);g.quadraticCurveTo(-15,-4,0,-21);g.fill();g.strokeStyle='#ffffff40';g.lineWidth=1.4;g.beginPath();g.moveTo(0,-16);g.lineTo(0,18);g.stroke()}return c};
+ const SP=[sprite('#8fe0ae','#2f9b74'),sprite('#5cc79a','#1f7a63'),sprite('#c4eeb0','#58b27c'),sprite('#3fa583','#155a52'),sprite('#ffd0e6','#ffe9a8',1),sprite('#e7b9ff','#fff1c0',1),sprite('#ffe6a6','#e08fb8',1)];
+ let W=0,h=0,bx,by,limbs=[],leaves=[],twigs=[],stars=[],flowers=[],sc=1,mob=false,bg;
+ const bez=(L,t)=>{const u=1-t;return[u*u*u*L[0]+3*u*u*t*L[2]+3*u*t*t*L[4]+t*t*t*L[6],u*u*u*L[1]+3*u*u*t*L[3]+3*u*t*t*L[5]+t*t*t*L[7]]};
+ function build(){
+  const r=H.getBoundingClientRect(),g=G.getBoundingClientRect(),d=Math.min(r.width>1500?1.5:2,devicePixelRatio||1);if(!r.width||!g.height)return false;
+  W=r.width;h=r.height;cv.width=W*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);seed=11;mob=W<900;
+  const gx=g.left-r.left,gy=g.top-r.top,gw=g.width,gh=g.height;sc=Math.min(gw/760,gh/700);sc=cl(sc,.62,1.25);
+  bx=gx+gw/2;by=h-(mob?64:74);
+  const P=mob?[[50,8],[19,20],[81,20],[50,35],[18,47],[82,47]]:[[50,12],[24,23],[76,23],[50,43],[12,49],[88,49]];
+  limbs=[];leaves=[];twigs=[];
+  FR.forEach((f,i)=>{const px=gx+gw*P[i][0]/100,py=gy+gh*P[i][1]/100;f.x=px;f.y=py;B[i].style.left=px-gx+'px';B[i].style.top=py-gy+'px';
+   const s=Math.sign(px-bx)||0,top=py-(mob?66:80)*1;f.top=top;const jy=by-gh*(.27+.045*(i%3));
+   limbs.push({b:[bx,by,bx+s*3,by-gh*.2,bx+(px-bx)*.12,jy-gh*.1,px+(s?-s*10:(i?-26:18)),top],w:(s?19:22)*sc,i})});
+  const leaf=(X,Y,s,near)=>{for(const f of FR){const q=mob?50:60;if(Math.hypot(X-f.x,Y-f.y)<q)return}
+   leaves.push({x:X,y:Y,r:R()*T,s:s*(.55+R()*.6)*(mob?.62:.8)*Math.max(.8,sc),k:R()<.85?Math.floor(R()*4):4+Math.floor(R()*3),p:R()*T,t:near})};
+  const N=mob?84:125;
+  for(const l of limbs){for(let j=0;j<N;j++){const t=.45+.55*Math.sqrt(R()),[a,b]=bez(l.b,t),rr=(mob?46:78)*sc*(.35+t*.75),an=R()*T,q=Math.sqrt(R())*rr;leaf(a+Math.cos(an)*q*1.25,b+Math.sin(an)*q*.85,1,t)}
+   for(let j=0;j<7;j++){const t=.42+.08*j,[a,b]=bez(l.b,t),an=-1.570+(j%2?1:-1)*(.5+R()*.8),q=(26+R()*46)*sc;twigs.push({x:a,y:b,X:a+Math.cos(an)*q,Y:b+Math.sin(an)*q,w:(5-j*.4)*sc,t})}}
+  for(let j=0;j<(mob?190:330);j++){const an=R()*T,q=Math.sqrt(R());leaf(bx+Math.cos(an)*q*gw*.47,gy+gh*(mob?.3:.32)+Math.sin(an)*q*gh*(mob?.27:.3),.9,.75+R()*.25)}
+  leaves.sort((a,b)=>(a.k>3)-(b.k>3));
+  stars=Array.from({length:mob?34:80},()=>[R()*W,R()*h*.62,.6+R()*1.5,R()*T]);
+  flowers=Array.from({length:mob?20:54},()=>[R()*W,h-6-R()*(mob?46:58),R()*T,4+Math.floor(R()*3),.24+R()*.26]);
+  // الخلفية الثابتة تُرسم مرة واحدة
+  bg=document.createElement('canvas');bg.width=W*d;bg.height=h*d;const c=bg.getContext('2d');c.scale(d,d);
+  let q=c.createLinearGradient(0,0,0,h);[[0,'#1c0a38'],[.38,'#4a1f78'],[.7,'#8d4a9d'],[.92,'#dd9cbc'],[1,'#f0bcc6']].forEach(a=>q.addColorStop(...a));c.fillStyle=q;c.fillRect(0,0,W,h);
+  q=c.createRadialGradient(bx,by-gh*.3,0,bx,by-gh*.3,gh*.8);q.addColorStop(0,'#fff0c8a8');q.addColorStop(.35,'#ffd9d055');q.addColorStop(1,'#ffd9d000');c.fillStyle=q;c.fillRect(0,0,W,h);
+  const hill=(y,a,col,ph)=>{c.fillStyle=col;c.beginPath();c.moveTo(0,h);for(let i=0;i<=W+8;i+=8)c.lineTo(i,y+Math.sin(i/W*4.500+ph)*a+Math.sin(i/W*11+ph)*a*.3);c.lineTo(W,h);c.fill()};
+  hill(by-46,20,'#a869ab66',.6);hill(by-20,15,'#6b3486',2.4);
+  c.fillStyle='#371257';c.beginPath();c.moveTo(0,h);for(let i=0;i<=W+8;i+=8)c.lineTo(i,by+14-Math.exp(-Math.pow((i-bx)/(150*sc),2))*20+Math.sin(i/90)*3);c.lineTo(W,h);c.fill();
+  for(let i=0;i<W;i+=mob?7:6){const Y=by+15-Math.exp(-Math.pow((i-bx)/(150*sc),2))*20+Math.sin(i/90)*3;c.strokeStyle=['#4b8f7a','#3a7468','#6aa886'][i%3];c.lineWidth=1.500;c.beginPath();c.moveTo(i,Y+3);c.quadraticCurveTo(i+R()*6-3,Y-6,i+R()*10-5,Y-6-R()*9);c.stroke()}
+  for(const f of flowers){c.save();c.translate(f[0],Math.max(f[1],by+20));c.rotate(f[2]);c.scale(f[4],f[4]);c.drawImage(SP[f[3]],-24,-24);c.restore()}
+  return true}
+ let t0=0,on=false,gust=0,gt=0,lx=null,petals=[],vis=true,done=false,last=0;
+ const petal=(X,Y,b)=>petals.push({x:X,y:Y,vx:(R()-.5)*(b?3.4:.5),vy:b?-1.500-R()*2:.35+R()*.4,r:R()*T,s:.2+R()*.22,k:R()<.45?R()*4|0:4+(R()*3|0),a:1,p:R()*T});
+ const fly=Array.from({length:4},(_,i)=>({c:['#ffd88a','#ffb3d6','#d7b6ff','#b7f0cf'][i],a:.21+.05*i,b:.33-.03*i,p:i*1.700}));
+ function bulb(X,Y,p,t){const s=sc*(mob?1.250:1)*back(p),k=1+.06*Math.sin(t*2.400);if(p<=0)return;
+  const g=x.createRadialGradient(X,Y,0,X,Y,86*s*k);g.addColorStop(0,'#fff3c4ee');g.addColorStop(.3,'#ffd97a88');g.addColorStop(1,'#ffd97a00');x.fillStyle=g;x.beginPath();x.arc(X,Y,86*s*k,0,T);x.fill();
+  x.save();x.translate(X,Y);x.scale(s,s);x.fillStyle='#fff6d6';x.strokeStyle='#c98a25';x.lineWidth=2.500;x.beginPath();x.arc(0,-3,15,2.300,.84,false);x.lineTo(6,15);x.lineTo(-6,15);x.closePath();x.fill();x.stroke();x.beginPath();x.moveTo(-6,19);x.lineTo(6,19);x.moveTo(-4,23);x.lineTo(4,23);x.stroke();x.beginPath();x.moveTo(-5,-3);x.lineTo(-2,3);x.lineTo(2,-3);x.lineTo(5,3);x.stroke();x.restore()}
+ function frame(now){
+  if(!rm)requestAnimationFrame(frame);
+  if(!vis||document.hidden||now-last<(mob?30:22))return;last=now;
+  if(!H.offsetParent&&!H.clientWidth)return;
+  if(!W&&!build())return;
+  if(on&&!t0)t0=now;
+  const t=now/1000,p=rm?99:on?(now-t0)/1000:0;
+  gt*=.96;gust+=(gt-gust)*.06;
+  x.drawImage(bg,0,0,W,h);
+  for(const s of stars){x.globalAlpha=.35+.5*Math.sin(t*1.300+s[3])**2;x.fillStyle='#fff6e0';x.beginPath();x.arc(s[0],s[1],s[2],0,T);x.fill()}x.globalAlpha=1;
+  const sway=Y=>(Math.sin(t*.9+Y/260)*3.400+gust*20)*Math.pow(cl((by-Y)/(h*.75)),1.300);
+  // الجذور والجذع والأغصان
+  x.lineCap='round';x.lineJoin='round';
+  const rp=ez((p-.3)/1.200);
+  if(rp>0)for(const [a,b,w]of[[-95,16,7],[-52,26,6],[48,27,6],[92,17,7]]){x.strokeStyle='#5a3040';x.lineWidth=w*sc;x.beginPath();x.moveTo(bx,by-4);x.quadraticCurveTo(bx+a*.45*sc*rp,by+2,bx+a*sc*rp,by+b*sc*rp);x.stroke()}
+  const tg=ez((p-.4)/1.500);if(tg>0){const top=by-(mob?170:215)*sc*tg,w=(mob?17:25)*sc,s=sway(top);x.fillStyle='#5e3340';x.beginPath();x.moveTo(bx-w*1.700,by+4);x.quadraticCurveTo(bx-w*.8,by-30*sc,bx-w*.62+s,top);x.lineTo(bx+w*.62+s,top);x.quadraticCurveTo(bx+w*.8,by-30*sc,bx+w*1.700,by+4);x.fill()}
+  for(const pass of[0,1])for(const l of limbs){const g=ez((p-.5-l.i*.07)/2.300);if(g<=0)continue;let q=bez(l.b,0);const n=22;
+   for(let j=1;j<=n;j++){const u=j/n;if(u>g)break;const c=bez(l.b,u);x.lineWidth=Math.max(2,l.w*Math.pow(1-u,1.150)*1.150+2.200)*(pass?.34:1);x.strokeStyle=pass?'#c98c6a66':'#5e3340';const o=pass?-l.w*.18*(1-u):0;
+    x.beginPath();x.moveTo(q[0]+sway(q[1])+o,q[1]);x.lineTo(c[0]+sway(c[1])+o,c[1]);x.stroke();q=c}}
+  x.strokeStyle='#6b3c48';for(const w of twigs){const g=ez((p-.7-w.t*1.900)/.8);if(g<=0)continue;x.lineWidth=Math.max(1.200,w.w);const s=sway(w.y);x.beginPath();x.moveTo(w.x+s,w.y);x.lineTo(w.x+s+(w.X-w.x)*g,w.y+(w.Y-w.y)*g);x.stroke()}
+  for(const f of leaves){const g=back((p-1.300-f.t*1.500-(f.p/T)*.5)/.6);if(p<1.300+f.t*1.500+(f.p/T)*.5)continue;const s=f.s*g,a=f.r+Math.sin(t*1.600+f.p)*.16+gust*.5;
+   const co=Math.cos(a)*s,si=Math.sin(a)*s,X=f.x+sway(f.y)+Math.sin(t*1.200+f.p)*1.200;x.save();x.transform(co,si,-si,co,X,f.y);x.drawImage(SP[f.k],-24,-24);x.restore()}
+  // نور الفكرة يصعد من المصباح إلى الثمار
+  if(p>3.2&&!rm)for(const l of limbs)for(let k=0;k<2;k++){const u=((t*.17+l.i*.167+k*.5)%1),c=bez(l.b,u),X=c[0]+sway(c[1]);const g=x.createRadialGradient(X,c[1],0,X,c[1],11);g.addColorStop(0,'#fffbe0');g.addColorStop(.35,'#ffe08acc');g.addColorStop(1,'#ffe08a00');x.fillStyle=g;x.beginPath();x.arc(X,c[1],11,0,T);x.fill()}
+  bulb(bx,by+(mob?22:24),cl(p/.7),t);
+  // الثمار
+  FR.forEach((f,i)=>{const st=2.900+i*.22,g=(p-st)/.7,b=B[i];if(g<=0)return;const s=sway(f.top),w=Math.sin(t*1.100+i*1.300)*2.200+gust*9;
+   b.style.visibility='visible';b.style.transform=`translate(-50%,-50%) translateX(${s.toFixed(1)}px) rotate(${w.toFixed(2)}deg) scale(${back(g).toFixed(3)})`;
+   if(!f.d){const c=cl((p-st)/1.300);const v=Math.round(f.n*ez(c));b.children[1].textContent=f.fmt(v);if(c>=1)f.d=1}});
+  if(p>3&&!rm){if(petals.length<(mob?9:16)&&R()<.05){const f=leaves[R()*leaves.length|0];if(f)petal(f.x,f.y)}}
+  petals=petals.filter(f=>f.y<h+10&&f.a>0);
+  for(const f of petals){f.vy=Math.min(.95,f.vy+.045);f.vx*=.985;f.x+=f.vx+Math.sin(t*1.800+f.p)*.7+gust*3;f.y+=f.vy;f.r+=.025;x.save();x.translate(f.x,f.y);x.rotate(f.r);x.scale(f.s,f.s*(.55+.45*Math.abs(Math.sin(t*2+f.p))));x.drawImage(SP[f.k],-24,-24);x.restore()}
+  // فراشات
+  if(p>3.4&&!rm)fly.slice(0,mob?2:4).forEach((f,i)=>{const X=bx+Math.sin(t*f.a+f.p)*W*(mob?.42:.3)+Math.sin(t*1.300+f.p)*12,Y=h*(mob?.62:.5)+Math.cos(t*f.b+f.p*2)*h*(mob?.2:.28)+Math.sin(t*2.100+f.p)*9,z=Math.abs(Math.sin(t*7+i))*.85+.15,k=mob?.8:1.050;
+   x.save();x.globalAlpha=cl((p-3.4)/1);x.translate(X,Y);x.rotate(Math.cos(t*f.a+f.p)*.5);x.scale(k,k);x.fillStyle=f.c;for(const s of[-1,1]){x.save();x.scale(s*z,1);x.beginPath();x.ellipse(7,-5,8,6,-.5,0,T);x.ellipse(5.500,5,5.500,4.500,.5,0,T);x.fill();x.restore()}x.fillStyle='#3b1652';x.beginPath();x.ellipse(0,0,1.500,7,0,0,T);x.fill();x.restore()});
+ }
+ new ResizeObserver(()=>{const w=H.clientWidth;if(w&&(Math.abs(w-W)>2||Math.abs(H.clientHeight-h)>90))build()}).observe(H);
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+ H.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&lx!==null)gt=cl(gt+(e.clientX-lx)/420,-1,1);lx=e.clientX});
+ H.addEventListener('pointerdown',e=>{if(e.target.closest('button,a')||!W||rm)return;const r=H.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;for(let i=0;i<12;i++)petal(X,Y,1);gt=X<bx?.8:-.8});
+ box.addEventListener('click',e=>{const b=e.target.closest('.fr');if(b)go(b.dataset.h)});
+ const start=()=>{on=true};
+ const I=document.getElementById('intro');if(I.hidden)start();else addEventListener('intro-done',start,{once:true});
+ if(rm){on=true;const f=()=>{last=-99;frame(performance.now())};requestAnimationFrame(f);addEventListener('resize',()=>setTimeout(f,60));addEventListener('hashchange',()=>setTimeout(f,60));addEventListener('popstate',()=>setTimeout(f,60))}else requestAnimationFrame(frame);
 }
 </script>
 <script>
@@ -513,30 +619,32 @@ const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.
  aw:'<circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 7 21l5-2.6L17 21l-1.5-7.5"/><path d="M12 6.6l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7L9.500 8.400l1.700-.2z"/>',
  impact:'<path d="M12 21v-8"/><path d="M12 13c0-3 2-5 6-5 0 3-2 5-6 5z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/><path d="M7 21h10"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const ar=t=>String(t).replace(/(\d),(?=\d{3})/g,'$1').replace(/(\d)\.(?=\d)/g,'$1٫').replace(/(\d)%/g,'$1٪').replace(/&#?\w+;|\d/g,m=>m.length>1?m:'٠١٢٣٤٥٦٧٨٩'[m]);
+const AR=h=>h.replace(/(>)([^<]+)/g,(m,a,b)=>a+ar(b)).replace(/( (?:alt|aria-label|title)=")([^"]*)/g,(m,a,b)=>a+ar(b));
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const XT=['pt','aw'],ex=i=>XT.includes(i.s),IN=I.filter(i=>!ex(i)),SN=S.filter(s=>!XT.includes(s.id));
 const pic=i=>ex(i)&&!i.vf&&!i.v&&!i.e&&!i.vids;
 const pcnt=n=>n===1?'شراكة واحدة':n===2?'شراكتان':n<11?n+' شراكات':n+' شراكة',acnt=n=>n===1?'منجز واحد':n===2?'منجزان':n<11?n+' منجزات':n+' منجزًا',pan=n=>n===1?'لوحة مصورة':n===2?'لوحتان':n+' لوحات';
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
-const sec=id=>S.find(s=>s.id===id),num=n=>'\u200e'+n+'\u200e';
+const sec=id=>S.find(s=>s.id===id),num=n=>n;
 let cur='in',q='',view='home';
 const SI=[[IN.length,'مبادرة'],[SN.length,'مجالات'],[IN.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[IN.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']],stat=A=>A.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 const PN=I.filter(i=>i.s==='pt').length-1; // جمعية الملك فهد شراكة واحدة ببرنامجين
-$('stats').innerHTML=[[IN.length,'مبادرة نوعية','lo'],[PN,'شراكة مجتمعية','pt'],[2,'وسام تميّز','aw'],[5,'ميداليات لطالباتنا','aw'],['5,445','ساعة تطوعية','impact'],[4,'ترقيات مهنية','pd']].map(([n,l,k])=>`<div><span class="ic">${svg(k)}</span><b>${n}</b><span>${l}</span></div>`).join('');
+growTree([[IN.length,'مبادرة نوعية','initiatives'],[PN,'شراكة مجتمعية','partnerships'],[5445,'ساعة تطوعية','volunteer'],[5,'ميداليات لطالباتنا','medals'],[2,'وسام تميّز','awards'],[4,'ترقيات مهنية','promo']].map(([n,l,h])=>{const f=v=>ar(v);return{n,l,h,a:f(n),fmt:f}}),h=>nav(h));
 const JR=`<div class="stop end"><span class="c">${svg('idea')}</span><div><b>الفكرة</b><span>من حاجة رأتها المعلمة</span></div></div>`+
  SN.map(s=>`<button type="button" class="stop" data-s="${s.id}" style="--sc:var(${s.c})"><span class="c">${svg(s.id)}</span><div><b>${esc(s.n)}</b><span>${cnt(I.filter(i=>i.s===s.id).length)}</span></div></button>`).join('')+
  `<div class="stop end"><span class="c">${svg('impact')}</span><div><b>الأثر</b><span>أرقام وشواهد موثقة</span></div></div>`;
 const isIn=id=>id==='in'||SN.some(s=>s.id===id);
 const G=[['in','المبادرات','lo',cnt(IN.length)],['pt','الشراكات','pt',pcnt(PN)],['aw','الأوسمة والتميّز','aw',acnt(I.filter(i=>i.s==='aw').length)]];
-$('doors').innerHTML=G.map(([id,n,ic,c])=>`<button type="button" data-s="${id}" style="--sc:var(--c-${ic})"><span class="c">${svg(ic)}</span><span><b>${n}</b><small>${c}</small></span></button>`).join('');
+$('doors').innerHTML=AR(G.map(([id,n,ic,c])=>`<button type="button" data-s="${id}" style="--sc:var(--c-${ic})"><span class="c">${svg(ic)}</span><span><b>${n}</b><small>${c}</small></span></button>`).join(''));
 const V={initiatives:'in',partnerships:'pt',awards:'aw'},VN={in:'initiatives',pt:'partnerships',aw:'awards'};
 const GA=[[1,'دعم المشاركة في المسابقات الوطنية والدولية','أوسمة وميداليات ومشاركات صنعتها طالباتنا، ومن خلفهن معلمات آمنّ بهن.'],[2,'التطوير المهني والثقافة المؤسسية','ندعم معلماتنا في مسيرتهن المهنية، ونحتفي بكل عطاء في مدرستنا.']];
 function chips(){
  const g=G.find(x=>x[0]===view);if(!g)return;
- $('pttl').textContent=g[1];$('pcount').textContent=g[3];
+ $('pttl').textContent=g[1];$('pcount').textContent=ar(g[3]);
  $('chips').hidden=view!=='in';
- $('chips').innerHTML=[{id:'in',n:'كل المبادرات'},...SN].map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${cur===s.id}">${esc(s.n)}<small>${s.id==='in'?IN.length:I.filter(i=>i.s===s.id).length}</small></button>`).join('');
+ $('chips').innerHTML=AR([{id:'in',n:'كل المبادرات'},...SN].map(s=>`<button type="button" data-s="${s.id}" aria-pressed="${cur===s.id}">${esc(s.n)}<small>${s.id==='in'?IN.length:I.filter(i=>i.s===s.id).length}</small></button>`).join(''));
 }
 const hit=i=>!q||[i.t,i.w,i.x,i.g,sec(i.s).n].join(' ').includes(q);
 const strip=(imgs,n)=>`<div class="st"><div class="sr"${n>1?' tabindex="0"':''}>${imgs}</div>${n>1?`<div class="sc"><button type="button" class="sa" data-d="-1" aria-label="السابق">›</button><span>${Array.from({length:n},(_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</span><button type="button" class="sa" data-d="1" aria-label="التالي">‹</button></div>`:''}</div>`;
@@ -560,7 +668,7 @@ function list(){
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="gi">`+L.map(i=>cardI(i)).join('')+`</div></section>`;
  }}
- $('list').innerHTML=h||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
+ $('list').innerHTML=AR(h)||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
  document.dispatchEvent(new Event('dv-change'));auto();
 }
 // مقطع المبادرة يعمل وحده عند الوصول إليها ويتوقف عند تجاوزها
@@ -614,7 +722,7 @@ $('pback').addEventListener('click',back);
 $('doors').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nav(VN[b.dataset.s])});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.s;cur=c;q='';$('q').value='';history.replaceState(history.state,'','#initiatives'+(c==='in'?'':'/'+c));shown='in'+c;chips();list();scrollTo(0,0)});
 $('list').addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('sr'))return;const k=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);t.parentNode.querySelectorAll('.sc i').forEach((x,j)=>x.classList.toggle('on',j===k))},true);
-$('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));list()});
 $('list').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(b)return $('chips').querySelector(`[data-s=${b.dataset.s}]`).click();const a=e.target.closest('.sa');if(a){const t=a.closest('.st').querySelector('.sr'),n=t.children.length,k=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);t.scrollTo({left:-((k+ +a.dataset.d+n)%n)*t.clientWidth,behavior:'smooth'});const v=t.querySelector('video');if(v)v.pause();return}const m=e.target.closest('.ci .sr img');if(m&&innerWidth>860){const c=m.closest('.ci'),t=m.parentNode,k=[...t.children].indexOf(m);c.classList.toggle('xl');t.scrollTo({left:-k*t.clientWidth,behavior:'instant'});m.scrollIntoView({block:c.classList.contains('xl')?'start':'center'})}});
 document.addEventListener('play',e=>{for(const v of document.querySelectorAll('video'))if(v!==e.target)v.pause()},true);
 addEventListener('popstate',()=>route(false));
