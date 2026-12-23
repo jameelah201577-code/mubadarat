@@ -158,8 +158,8 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
 <script>
 {
 const v=document.getElementById('filmV'),p=document.getElementById('filmP'),c=navigator.connection||{};
-p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd2.mp4':'film.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
-v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film.mp4';v.play().catch(()=>{})}});
+p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd3.mp4':'film3.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
+v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film3.mp4';v.play().catch(()=>{})}});
 v.addEventListener('ended',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}catch(e){}
  setTimeout(()=>document.getElementById('doors').scrollIntoView({behavior:'smooth',block:'center'}),500)});
 }
@@ -481,8 +481,8 @@ const I=[
   x:'شكر وتقدير من الإدارة العامة للتعليم بمنطقة جازان لمنسوبات المدرسة على مشاركتهن الفاعلة والمتميزة، وحصولهن على وسام التميّز.',m:[]},
  {k:'bronze',s:'aw',th:'th-aw-bronze.jpg',ps:['aw-bronze.jpg'],np:1,t:'وسام التميّز البرونزي',w:'مسابقة «أقرأ» – 2026م',g:'',d:'',
   x:'الوسام البرونزي في عدد المسجّلين في المسابقة، من قسم النشاط الطلابي بالإدارة العامة للتعليم بمنطقة جازان.',m:[]},
- {k:'medals',s:'aw',th:'th-aw-medals.jpg',ps:['aw-medals.jpg'],np:1,t:'ميداليات طالباتنا',w:'مسابقة بيبراس وأولمبياد نسمو',g:'',d:'',
-  x:'خمس ميداليات لطالبات المدرسة: ذهبية وفضيتان وبرونزية في بيبراس، وبرونزية في أولمبياد نسمو.',m:[['5','ميداليات'],['3','مكرّمات في نسمو']]},
+ {k:'medals',s:'aw',th:'th-aw-medals.jpg',ps:['aw-medals.jpg'],np:1,t:'ميداليات طالباتنا',w:'مسابقة بيبراس',g:'',d:'',
+  x:'خمس ميداليات لطالبات المدرسة: ذهبية وفضيتان وبرونزيتان في مسابقة بيبراس، ومكرّمات في أولمبياد نسمو.',m:[['5','ميداليات'],['3','مكرّمات في نسمو']]},
  {k:'tasree',s:'aw',th:'th-aw-tasree.jpg',ps:['aw-tasree.jpg'],np:1,t:'التسريع الدراسي',w:'رعاية الموهوبات',g:'',d:'',
   x:'طالبة اجتازت اختبار التسريع، وانتقلت من الصف الأول المتوسط إلى الصف الثالث المتوسط.',m:[]},
  {k:'mawhiba',s:'aw',th:'th-aw-mawhiba.jpg',ps:['aw-mawhiba.jpg'],np:1,t:'اجتياز مقياس موهبة',w:'البرنامج الوطني للكشف عن الموهوبين',g:'',d:'',
