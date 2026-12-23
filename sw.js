@@ -1,5 +1,5 @@
 // يحفظ صفحات الموقع بعد فتحها لتعمل عند ضعف الاتصال، ويجلب الأحدث دائمًا عند توفر الإنترنت
-const C = 'mubadarat-v26';
+const C = 'mubadarat-v27';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './moe.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();

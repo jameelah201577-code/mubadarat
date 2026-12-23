@@ -216,7 +216,7 @@ main{position:relative;isolation:isolate;min-height:70vh}
 .card.ci{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:26px;align-items:start;padding:24px;cursor:default;border-color:color-mix(in srgb,var(--sc) 55%,transparent)}.card.ci:hover{transform:none}
 .cx{display:flex;flex-direction:column;gap:14px;min-width:0}.ci h3{font-size:clamp(20px,2.4vw,26px)}.card.ci p{display:block;overflow:visible;font-size:16.5px;-webkit-line-clamp:none}.ci .note{font-size:13.5px;margin:-4px 0 0}.ci .meta,.ci .big{margin:0}.ci .meta div,.ci .big div{background:var(--soft)}
 .ci .links a{background:#ffd88a;color:#3b1652}
-.vv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.vv figure{margin:0}.vv video,.vv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}.vv figcaption{font-size:14px;color:var(--mute);padding-top:6px;text-align:center}
+.av{position:relative}.un{position:absolute;top:12px;right:12px;border:0;border-radius:99px;background:#ffd88a;color:#3b1652;font:700 16px/1 inherit;font-family:inherit;padding:12px 18px;cursor:pointer;box-shadow:0 4px 14px #0008}.vv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.vv figure{margin:0}.vv video,.vv iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000;display:block}.vv figcaption{font-size:14px;color:var(--mute);padding-top:6px;text-align:center}
 .ci .sr{border:1px solid var(--line);border-radius:12px;background:#fff}.ci .sr img{scroll-margin-top:150px;aspect-ratio:1240/1754;object-fit:contain;cursor:zoom-in}
 .ci.xl{grid-template-columns:minmax(0,1fr)}.ci.xl .sr img{cursor:zoom-out}.ci.xl .cr1{max-width:1000px;width:100%;margin:auto}
 @media(max-width:860px){.ci .meta{gap:6px}.ci .meta div{display:flex;gap:10px;padding:8px 12px}.ci .meta span{flex:0 0 92px;padding-top:2px}.ci .big{grid-template-columns:repeat(2,minmax(0,1fr))}.card.ci{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px;margin-inline:-12px}}
@@ -432,12 +432,12 @@ const I=[
  {k:'istihqaq',s:'pd',cl:'#17775c',f:'istihqaq',np:3,t:'منصة «استحقاق» للتدرب على اختبار الرخصة المهنية (التربوي العام)',w:'جميلة أحمد مسعود الفيفي',g:'المعلمون والمعلمات، بدءًا بمنسوبات المدرسة',d:'من الفصل الدراسي الأول 1448هـ وطوال العام',
   x:'منصة مجانية تعمل من الجوال والحاسب، فيها أسئلة مصنفة على معايير الرخصة المهنية بتغذية راجعة فورية، واختبار تجريبي شامل، وصفحة «أخطائي»، جاءت استجابة لقلة الحاصلات على الرخصة.',
   m:[['1,547','سؤالًا تدريبيًا'],['82','اختبارًا قصيرًا'],['539','زيارة للمنصة'],['80','مرة أداء للاختبارات']],
-  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',vids:[['istihqaq-use','طريقة استخدام المنصة'],['istihqaq-build','كيف بُنيت المنصة؟']],
+  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',au:['istihqaq-use','شرح منصة «استحقاق»'],vids:[['istihqaq-build','كيف بُنيت المنصة؟']],
   l:[['فتح منصة «استحقاق»','https://estehqaq.pages.dev/']]},
  {k:'safirat',s:'pd',f:'safirat',np:2,t:'سفيرات التقنية: وعي وتمكين رقمي',w:'منى عويض الثمالي',g:'طالبات المراحل الثلاث',d:'الفصل الدراسي الأول 1448هـ',
   x:'ورش رقمية عن بُعد تقدمها المعلمة وطالبات متميزات لزميلاتهن: كانفا وأدوات التصميم، وتحرير الفيديو، وتوليد الأصوات، وتطبيقات الذكاء الاصطناعي.',
   m:[['تيمز','ورش عن بُعد'],['3','مراحل دراسية']]},
- {k:'yamal',s:'ni',f:'yamal',np:4,v:1,t:'«يا مال العز» لدعم جنودنا المرابطين في الحد الجنوبي',w:'فاطمة إسماعيل زيلعي، أشواق قاسم دراج',g:'الطالبات ومنسوبات المدرسة وأولياء الأمور',d:'شهر رجب 1448هـ',
+ {k:'yamal',s:'ni',f:'yamal',np:4,v:1,au:['yamal',''],t:'«يا مال العز» لدعم جنودنا المرابطين في الحد الجنوبي',w:'فاطمة إسماعيل زيلعي، أشواق قاسم دراج',g:'الطالبات ومنسوبات المدرسة وأولياء الأمور',d:'شهر رجب 1448هـ',
   x:'حملة وطنية رقمية من خمس محطات تفاعلية: سجل العز، والدعاء، وأهالي الأبطال، ورسالة عز، وعز الوطن، مع شهادات شكر بأسماء المشاركين.',
   m:[['181','اسمًا في سجل العز'],['1,686','دعوة للمرابطين'],['136','رسالة عز'],['13','إهداءً لبطل']],
   o:'من المنصة بتاريخ 13 رجب 1448هـ الموافق 22 ديسمبر 2026م، وعدد الإهداءات من تقرير 12 رجب 1448هـ.',l:[['فتح منصة «يا مال العز»','https://maharatmob.com/yamal?c=Y49025']]},
@@ -540,12 +540,12 @@ function chips(){
 }
 const hit=i=>!q||[i.t,i.w,i.x,i.g,sec(i.s).n].join(' ').includes(q);
 const strip=(imgs,n)=>`<div class="st"><div class="sr"${n>1?' tabindex="0"':''}>${imgs}</div>${n>1?`<div class="sc"><button type="button" class="sa" data-d="-1" aria-label="السابق">›</button><span>${Array.from({length:n},(_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</span><button type="button" class="sa" data-d="1" aria-label="التالي">‹</button></div>`:''}</div>`;
-const vid=(f,src,c)=>`<figure><video controls playsinline preload="none" poster="${f}" src="${src}"></video>${c?`<figcaption>${esc(c)}</figcaption>`:''}</figure>`;
+const vid=(f,src,c,au)=>`<figure${au?' class="av"':''}><video${au?' data-auto':''} controls playsinline preload="none" poster="${f}" src="${src}"></video>${c?`<figcaption>${esc(c)}</figcaption>`:''}</figure>`;
 const cardI=(i,s=sec(i.s))=>`<article class="card ci" id="c-${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}><div class="cx"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3>
- <div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
+ ${i.au?`<div class="vv">${vid(i.au[0]+(i.v?'-poster':'')+'.jpg',i.au[0]+'.mp4',i.au[1],1)}</div>`:''}<div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
  <p>${esc(i.x)}</p>${i.m.length?`<div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}${i.o?`<p class="note">${esc(i.o)}</p>`:''}
  ${i.l?`<div class="links">${i.l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`:''}
- ${i.vids?`<div class="vv">${i.vids.map(([f,c])=>vid(f+'.jpg',f+'.mp4',c)).join('')}</div>`:''}${i.v?`<div class="vv">${vid('yamal-poster.jpg','yamal.mp4','')}</div>`:''}${i.e?`<div class="vv"><figure>${framed?`<a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a>`:`<iframe loading="lazy" src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe><figcaption>${esc(i.ec)}</figcaption>`}</figure></div>`:''}</div>
+ ${i.vids?`<div class="vv">${i.vids.map(([f,c])=>vid(f+'.jpg',f+'.mp4',c)).join('')}</div>`:''}${i.e?`<div class="vv"><figure>${framed?`<a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a>`:`<iframe loading="lazy" src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe><figcaption>${esc(i.ec)}</figcaption>`}</figure></div>`:''}</div>
  <div class="cr1">${strip(Array.from({length:i.np},(_,j)=>`<img src="${i.f}-${j+1}.jpg" alt="الصفحة ${j+1} من تقرير ${esc(i.t)}" loading="lazy" decoding="async" width="1240" height="1754">`).join(''),i.np)}</div></article>`;
 const AO=['culture','promo'];
 const cardP=i=>`<article class="card ph pc" id="c-${i.k}">${strip(i.ps.map((u,j)=>`<img src="${j?u:i.th}"${j?'':` srcset="${i.th} ${i.s==='aw'?960:720}w, ${u} 1920w" sizes="(max-width:860px) 100vw, 600px"`} alt="${esc(i.t)}" loading="lazy" decoding="async" width="1920" height="1080">`).join('')+(i.vf?`<video controls playsinline preload="none" poster="${i.vf}.jpg" src="${i.vf}-2.mp4"></video>`:''),i.ps.length+(i.vf?1:0))}<h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></article>`;
@@ -561,7 +561,32 @@ function list(){
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="gi">`+L.map(i=>cardI(i)).join('')+`</div></section>`;
  }}
  $('list').innerHTML=h||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
+ document.dispatchEvent(new Event('dv-change'));auto();
 }
+// مقطع المبادرة يعمل وحده عند الوصول إليها ويتوقف عند تجاوزها
+let ioA=null,ioP=null;
+const hush=v=>{if(!v.paused){v._m=1;v.pause()}},
+ bless=()=>{for(const v of document.querySelectorAll('video[data-auto]'))if(!v._b){v._b=1;if(v.paused&&!v.currentTime&&!v._in)v.load()}},
+ sound=v=>{v.muted=false;const b=v.parentNode.querySelector('.un');if(b)b.remove()},
+ start=v=>{
+  if(!v._in||v._off||!v.paused||document.hidden)return;
+  if([...document.querySelectorAll('video')].some(x=>x!==v&&!x.paused))return;
+  v.play().catch(e=>{if(e.name!=='NotAllowedError'||!v._in)return;
+   v.muted=true;v.play().then(()=>{if(!v.parentNode.querySelector('.un'))v.insertAdjacentHTML('afterend','<button type="button" class="un">تشغيل الصوت</button>')}).catch(()=>{v.muted=false})});
+ };
+function auto(){
+ if(ioA){ioA.disconnect();ioP.disconnect()}
+ ioA=new IntersectionObserver(E=>{for(const e of E){const v=e.target.querySelector('video[data-auto]');clearTimeout(v._t);v._in=e.isIntersecting;if(v._in)v._t=setTimeout(start,300,v);else hush(v)}},{rootMargin:'-49% 0px -49% 0px'});
+ ioP=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting){e.target.preload='auto';ioP.unobserve(e.target)}},{rootMargin:'100% 0px'});
+ for(const v of document.querySelectorAll('#list video[data-auto]')){
+  v.addEventListener('pause',()=>{if(v._m)v._m=0;else if(!v.ended&&!document.hidden)v._off=1});
+  v.addEventListener('play',()=>{v._off=0});
+  ioA.observe(v.closest('.card'));ioP.observe(v);
+ }
+}
+// أول لمسة في الصفحة تسمح للمتصفح بتشغيل الصوت
+document.addEventListener('click',e=>{bless();for(const v of document.querySelectorAll('video[data-auto]'))if(v.muted&&v.parentNode.querySelector('.un'))sound(v)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)for(const v of document.querySelectorAll('video[data-auto]'))start(v)});
 const order=()=>S.flatMap(s=>I.filter(i=>i.s===s.id));
 // كل شاشة لها عنوان خاص، وزر الرجوع (في الصفحة أو الجوال) يعود خطوة واحدة فقط
 history.scrollRestoration='manual';
@@ -576,7 +601,7 @@ function route(fwd){
  const p=path(),v=V[p[0]]||'home',d=SN.some(s=>s.id===p[1])?p[1]:'in',key=v+(v==='in'?d:'');
  const i=I.find(x=>x.k===p[1]&&(ex(x)?x.s:'in')===v);
  if(!i&&key!==shown||i&&v!==view){
-  if(v!=='home')$('filmV').pause();
+  for(const x of document.querySelectorAll('video'))hush(x);
   view=v;cur=d;q='';$('q').value='';document.body.dataset.v=v;chips();if(v!=='home')list();
   scrollTo(0,fwd===true?0:(Y[key]||0));shown=key;
   if(p[0]==='film')$('film').scrollIntoView();
