@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز بجازان">
 <meta property="og:description" content="من الفكرة إلى الأثر: فيديو المدرسة، والمبادرات النوعية، والشراكات المجتمعية، وأوسمة التميّز – 1448هـ">
-<meta property="og:image" content="https://jameelah201577-code.github.io/alanoud-school/og-mauve.jpg">
-<meta property="og:url" content="https://jameelah201577-code.github.io/alanoud-school/">
+<meta property="og:image" content="https://alanoud-school.pages.dev/og-mauve.jpg">
+<meta property="og:url" content="https://alanoud-school.pages.dev/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
@@ -160,7 +160,7 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
 <script>
 {
 const v=document.getElementById('filmV'),p=document.getElementById('filmP'),c=navigator.connection||{};
-p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth*Math.min(3,devicePixelRatio||1)>1000&&!c.saveData&&!/2g|3g/.test(c.effectiveType||''))?'film-hd.mp4':'film.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
+p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd2.mp4':'film.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
 v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film.mp4';v.play().catch(()=>{})}});
 }
 </script>
