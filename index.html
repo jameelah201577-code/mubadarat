@@ -124,7 +124,6 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
     <div class="stats" id="stats"></div>
    </div>
   </div>
-  <div class="journey" id="journey" aria-label="رحلة المبادرات من الفكرة إلى الأثر"></div>
  </div>
 </header>
 
@@ -201,7 +200,16 @@ main{padding:10px 0 60px}
 main{position:relative;isolation:isolate;min-height:70vh}
 .gh{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0 6px;text-align:center}.gh::before,.gh::after{content:"";flex:1 1 40px;height:2px;background:linear-gradient(90deg,transparent,#ffd88a)}.gh::after{transform:scaleX(-1)}
 .gh h2{font:800 clamp(20px,2.8vw,29px)/1.6 "Noto Kufi Arabic",sans-serif;color:#ffd88a;max-width:74%}
-.ist{max-width:760px;margin:0 auto}
+.ist{max-width:760px;margin:16px auto 0}
+.jp{border-radius:24px;padding:0 18px;margin-top:6px;background:linear-gradient(120deg,#4a1f73,#7b3fa3);border:1px solid #ffd88a55}
+.jp .journey{padding:26px 0 24px}.jp .journey::before{top:68px}
+@media(max-width:700px){.jp{padding:0 8px}.jp .journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;padding:18px 0}.jp .journey::before{display:none}.jp .stop{flex-direction:column;align-items:center;text-align:center;gap:6px}.jp .stop .c{width:58px;height:58px;box-shadow:0 0 0 5px #ffffff26}.jp .stop .c svg{width:28px;height:28px}.jp .stop b{font-size:13.5px}.jp .stop span{font-size:12px}}
+.hero .hhead{display:block;text-align:center;padding-bottom:40px}.hero .lead{margin-inline:auto}
+#stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:30px auto 0;max-width:1120px}
+#stats div{padding:18px 8px 16px;border-radius:20px;border-color:#ffd88a77;background:#ffffff17;text-align:center}
+#stats .ic{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffe9b0,#e0a844);color:#4a1f73}#stats .ic svg{width:29px;height:29px}
+#stats b{font-size:clamp(30px,3.6vw,42px);color:#ffe3a6}#stats div>span:last-child{font-size:15.5px;font-weight:600;color:#fff;margin-top:4px}
+@media(max-width:900px){#stats{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){#stats{gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}#stats div{padding:14px 6px}}
 .gd{text-align:center;color:var(--mute);margin:0 0 20px}
 .card.pc{border-color:#ffd88a4d;box-shadow:0 10px 26px #0005;gap:8px;padding-bottom:20px}.card.pc:hover{border-color:#ffd88a}.card.pc h3{text-align:center;color:#ffe3a6;font-size:20px;margin-top:10px}.card.pc p,.card.pc .t{text-align:center}.card.pc .thb{border-bottom-color:#ffd88a}
 .grid.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}.gi{display:grid;gap:24px}
@@ -514,13 +522,13 @@ const framed=(()=>{try{return self!==top}catch(e){return true}})();
 const sec=id=>S.find(s=>s.id===id),num=n=>'\u200e'+n+'\u200e';
 let cur='in',q='',view='home';
 const SI=[[IN.length,'مبادرة'],[SN.length,'مجالات'],[IN.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[IN.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']],stat=A=>A.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
-$('stats').innerHTML=stat([[IN.length,'مبادرة'],[I.filter(i=>i.s==='pt').length,'شراكة مجتمعية'],[I.filter(i=>i.s==='aw').length,'وسامًا ومنجزًا'],['5445','ساعة تطوعية']]);
-$('journey').innerHTML=`<div class="stop end"><span class="c">${svg('idea')}</span><div><b>الفكرة</b><span>من حاجة رأتها المعلمة</span></div></div>`+
+const PN=I.filter(i=>i.s==='pt').length-1; // جمعية الملك فهد شراكة واحدة ببرنامجين
+$('stats').innerHTML=[[IN.length,'مبادرة نوعية','lo'],[PN,'شراكة مجتمعية','pt'],[2,'وسام تميّز','aw'],[5,'ميداليات لطالباتنا','aw'],['5,445','ساعة تطوعية','impact'],[4,'ترقيات مهنية','pd']].map(([n,l,k])=>`<div><span class="ic">${svg(k)}</span><b>${n}</b><span>${l}</span></div>`).join('');
+const JR=`<div class="stop end"><span class="c">${svg('idea')}</span><div><b>الفكرة</b><span>من حاجة رأتها المعلمة</span></div></div>`+
  SN.map(s=>`<button type="button" class="stop" data-s="${s.id}" style="--sc:var(${s.c})"><span class="c">${svg(s.id)}</span><div><b>${esc(s.n)}</b><span>${cnt(I.filter(i=>i.s===s.id).length)}</span></div></button>`).join('')+
  `<div class="stop end"><span class="c">${svg('impact')}</span><div><b>الأثر</b><span>أرقام وشواهد موثقة</span></div></div>`;
-$('journey').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(!b)return;nav('initiatives/'+b.dataset.s)});
 const isIn=id=>id==='in'||SN.some(s=>s.id===id);
-const G=[['in','المبادرات','lo',cnt(IN.length)],['pt','الشراكات','pt',pcnt(I.filter(i=>i.s==='pt').length)],['aw','الأوسمة والتميّز','aw',acnt(I.filter(i=>i.s==='aw').length)]];
+const G=[['in','المبادرات','lo',cnt(IN.length)],['pt','الشراكات','pt',pcnt(PN)],['aw','الأوسمة والتميّز','aw',acnt(I.filter(i=>i.s==='aw').length)]];
 $('doors').innerHTML=G.map(([id,n,ic,c])=>`<button type="button" data-s="${id}" style="--sc:var(--c-${ic})"><span class="c">${svg(ic)}</span><span><b>${n}</b><small>${c}</small></span></button>`).join('');
 const V={initiatives:'in',partnerships:'pt',awards:'aw'},VN={in:'initiatives',pt:'partnerships',aw:'awards'};
 const GA=[[1,'دعم المشاركة في المسابقات الوطنية والدولية','أوسمة وميداليات ومشاركات صنعتها طالباتنا، ومن خلفهن معلمات آمنّ بهن.'],[2,'التطوير المهني والثقافة المؤسسية','ندعم معلماتنا في مسيرتهن المهنية، ونحتفي بكل عطاء في مدرستنا.']];
@@ -546,7 +554,7 @@ function list(){
  if(view==='pt')h=`<p class="gd" style="margin-top:26px">${esc(sec('pt').d)}</p><div class="grid gp">${I.filter(i=>i.s==='pt').map(cardP).join('')}</div>`;
  else if(view==='aw')h=GA.map(([g,n,d])=>`<section><div class="gh"><h2>${n}</h2></div><p class="gd">${d}</p><div class="grid gp${g===2?' g2':''}">${I.filter(i=>i.s==='aw'&&(i.gr||1)===g).sort((a,b)=>AO.indexOf(b.k)-AO.indexOf(a.k)).map(cardP).join('')}</div></section>`).join('');
  else{
- if(cur==='in'&&!q)h=`<div class="gh"><h2>المبادرات النوعية</h2></div><p class="gd">سبع عشرة مبادرة نفذتها منسوبات المدرسة: كل واحدة بدأت فكرة، وانتهت بأثر تقيسه الأرقام وتشهد له التقارير.</p><div class="stats ist">${stat(SI)}</div>`;
+ if(cur==='in'&&!q)h=`<div class="gh"><h2>المبادرات النوعية</h2></div><p class="gd">سبع عشرة مبادرة نفذتها منسوبات المدرسة: كل واحدة بدأت فكرة، وانتهت بأثر تقيسه الأرقام وتشهد له التقارير.</p><div class="jp"><div class="journey">${JR}</div></div><div class="stats ist">${stat(SI)}</div>`;
  for(const s of SN){
   if(cur!=='in'&&cur!==s.id)continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
@@ -580,7 +588,7 @@ $('doors').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.s;cur=c;q='';$('q').value='';history.replaceState(history.state,'','#initiatives'+(c==='in'?'':'/'+c));shown='in'+c;chips();list();scrollTo(0,0)});
 $('list').addEventListener('scroll',e=>{const t=e.target;if(!t.classList||!t.classList.contains('sr'))return;const k=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);t.parentNode.querySelectorAll('.sc i').forEach((x,j)=>x.classList.toggle('on',j===k))},true);
 $('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
-$('list').addEventListener('click',e=>{const a=e.target.closest('.sa');if(a){const t=a.closest('.st').querySelector('.sr'),n=t.children.length,k=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);t.scrollTo({left:-((k+ +a.dataset.d+n)%n)*t.clientWidth,behavior:'smooth'});const v=t.querySelector('video');if(v)v.pause();return}const m=e.target.closest('.ci .sr img');if(m&&innerWidth>860){const c=m.closest('.ci'),t=m.parentNode,k=[...t.children].indexOf(m);c.classList.toggle('xl');t.scrollTo({left:-k*t.clientWidth,behavior:'instant'});m.scrollIntoView({block:c.classList.contains('xl')?'start':'center'})}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button.stop');if(b)return $('chips').querySelector(`[data-s=${b.dataset.s}]`).click();const a=e.target.closest('.sa');if(a){const t=a.closest('.st').querySelector('.sr'),n=t.children.length,k=Math.round(Math.abs(t.scrollLeft)/t.clientWidth);t.scrollTo({left:-((k+ +a.dataset.d+n)%n)*t.clientWidth,behavior:'smooth'});const v=t.querySelector('video');if(v)v.pause();return}const m=e.target.closest('.ci .sr img');if(m&&innerWidth>860){const c=m.closest('.ci'),t=m.parentNode,k=[...t.children].indexOf(m);c.classList.toggle('xl');t.scrollTo({left:-k*t.clientWidth,behavior:'instant'});m.scrollIntoView({block:c.classList.contains('xl')?'start':'center'})}});
 document.addEventListener('play',e=>{for(const v of document.querySelectorAll('video'))if(v!==e.target)v.pause()},true);
 addEventListener('popstate',()=>route(false));
 addEventListener('claude:export',e=>e.detail.setRows('#list',order().map(i=>({'المجال':sec(i.s).n,'المبادرة':i.t,'المنفذة':i.w,'الفئة المستهدفة':i.g,'مدة التنفيذ':i.d,'الملخص':i.x,'الأرقام':i.m.map(([a,b])=>a+' '+b).join('، '),'الروابط':(i.l||[]).map(([a,u])=>a+': '+u).join(' | ')}))));
