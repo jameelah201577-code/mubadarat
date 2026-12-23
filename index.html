@@ -189,7 +189,7 @@ footer .cr{flex-basis:100%;font-size:12.5px;color:#d9c8ee}footer .cr a{color:#ff
  <div class="wrap">
   <img src="moe.png" alt="شعار وزارة التعليم" style="height:44px;width:auto"><span><b>من الفكرة إلى الأثر</b> · المبادرات النوعية للفصل الدراسي الأول 1448هـ</span>
   <span>إعداد ومتابعة: وكيلة الشؤون التعليمية جميلة أحمد مسعود الفيفي · مديرة المدرسة: فاطمة علي مهدي</span>
-  <span class="cr">الموسيقى الهادئة: <span dir="ltr">‘First Snow’, ‘Adrift Among Infinite Stars’ &amp; ‘Hymn to the Dawn’ by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></span> (مع ضبط مستوى الصوت وتلاشٍ لطيف في البداية والنهاية)</span>
+  <span class="cr">الموسيقى الهادئة: <span dir="ltr">‘First Snow’, ‘Adrift Among Infinite Stars’ &amp; ‘Childhood’ by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></span> (مع ضبط مستوى الصوت وتلاشٍ لطيف في البداية والنهاية)</span>
  </div>
 </footer>
 
@@ -460,7 +460,7 @@ function open(k,gesture){
   <p class="sum">${esc(i.x)}</p>
   ${i.vids?`<div class="vid" style="margin:0 0 20px"><div class="vt" role="tablist" aria-label="مقاطع المبادرة">${i.vids.map(([f,c],j)=>`<button type="button" role="tab" aria-selected="${j===0}" data-vs="${f}">${esc(c)}</button>`).join('')}</div><video id="vd" controls playsinline preload="metadata" poster="${i.vids[0][0]}.jpg" src="${i.vids[0][0]}.mp4"></video><p>يعمل المقطع الأول مع فتح المبادرة، والثاني بالضغط على اسمه.</p></div>`:''}
   ${i.e?(framed?`<div class="vid" style="margin:0 0 20px"><a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a></div>`:`<div class="vid" style="margin:0 0 20px"><div class="frame"><iframe src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe></div><p>${esc(i.ec)}</p></div>`):''}
-  ${i.vf?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="${i.vf}.jpg" src="${i.vf}.mp4"></video><p>مقطع الزيارة يعمل مع فتح المبادرة.</p></div>`:''}
+  ${i.vf?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="${i.vf}.jpg" src="${i.vf}-2.mp4"></video><p>مقطع الزيارة يعمل مع فتح المبادرة.</p></div>`:''}
   ${i.v?`<div class="vid" style="margin:0 0 20px"><video id="vd" controls playsinline preload="metadata" poster="yamal-poster.jpg" src="yamal.mp4"></video><p>مقطع «يا مال العز» يعمل مع فتح المبادرة.</p></div>`:''}
   <div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>
   ${i.o?`<p class="note">${esc(i.o)}</p>`:''}
