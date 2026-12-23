@@ -522,7 +522,7 @@ const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const XT=['pt','aw'],ex=i=>XT.includes(i.s),IN=I.filter(i=>!ex(i)),SN=S.filter(s=>!XT.includes(s.id));
-const pic=i=>i.s==='aw'&&(i.ps.length===1||i.k==='culture');
+const pic=i=>ex(i)&&!i.vf&&!i.v&&!i.e&&!i.vids;
 const pcnt=n=>n===1?'شراكة واحدة':n===2?'شراكتان':n<11?n+' شراكات':n+' شراكة',acnt=n=>n===1?'منجز واحد':n===2?'منجزان':n<11?n+' منجزات':n+' منجزًا',pan=n=>n===1?'لوحة مصورة':n===2?'لوحتان':n+' لوحات';
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
@@ -550,7 +550,7 @@ function list(){
   if(cur!=='all'&&cur!==s.id&&!(cur==='in'&&isIn(s.id)))continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${s.id==='pt'?pcnt(L.length):s.id==='aw'?acnt(L.length):cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
-   L.map(i=>`<button type="button" class="card${ex(i)?' ph':''}" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}>${i.th?`<img class="thb" src="${i.th}" alt="" loading="lazy" decoding="async" width="720" height="405">`:`<span class="lbl">${esc(s.n)}</span>`}<h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p>${ex(i)&&!i.m.length?'':`<div class="nums">`}${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}${ex(i)&&!i.m.length?'':'</div>'}${pic(i)?'':`<div class="cf"><span>${ex(i)?pan(i.ps.length):(i.np===2?'صفحتان':i.np+' صفحات')+' من التقرير'}${i.vids?' · مقطعان مرئيان':(i.v||i.vf||i.e)?' · مقطع مرئي':''}</span><b>${i.s==='pt'?'فتح الشراكة':i.s==='aw'?'فتح المنجز':'فتح المبادرة'} ←</b></div>`}</button>`).join('')+`</div></section>`;
+   L.map(i=>`<button type="button" class="card${ex(i)?' ph':''}" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}>${i.th?`<img class="thb" src="${i.th}" alt="" loading="lazy" decoding="async" width="720" height="405">`:`<span class="lbl">${esc(s.n)}</span>`}<h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p>${ex(i)&&!i.m.length?'':`<div class="nums">`}${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}${ex(i)&&!i.m.length?'':'</div>'}${pic(i)?'':`<div class="cf"><span>${ex(i)?pan(i.ps.length):(i.np===2?'صفحتان':i.np+' صفحات')+' من التقرير'}${i.vids?' · مقطعان مرئيان':(i.v||i.vf||i.e)?' · مقطع مرئي':''}</span><b>${i.s==='pt'?'مشاهدة المقطع':i.s==='aw'?'فتح المنجز':'فتح المبادرة'} ←</b></div>`}</button>`).join('')+`</div></section>`;
  }
  $('list').innerHTML=h||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
