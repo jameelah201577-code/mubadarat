@@ -59,8 +59,6 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .stats div{border:1px solid #ffffff38;border-radius:14px;padding:10px 12px;background:#ffffff14;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .stats b{display:block;font:800 28px/1.1 "Noto Kufi Arabic",sans-serif;color:#fff}
 .stats span{font-size:13px;color:#dbe1ff;line-height:1.4;display:block}
-.who{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#dbe1ff}
-.who b{display:block;color:#fff;font-size:15.5px}
 .journey{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:34px 0 44px}
 .journey::before{content:"";position:absolute;inset-inline:6%;top:78px;border-top:3px dashed #ffffffaa}
 .stop{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:none;border:0;color:#fff;padding:0;font:inherit}
@@ -125,10 +123,6 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
    </div>
    <div>
     <div class="stats" id="stats"></div>
-    <div class="who">
-     <div>إعداد ومتابعة: وكيلة الشؤون التعليمية<b>جميلة أحمد مسعود الفيفي</b></div>
-     <div>مديرة المدرسة<b>فاطمة علي مهدي</b></div>
-    </div>
    </div>
   </div>
   <div class="journey" id="journey" aria-label="رحلة المبادرات من الفكرة إلى الأثر"></div>
@@ -161,7 +155,6 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
  <p class="fs">رحلة المدرسة في ثلاث دقائق</p>
  <div class="fbox"><video id="filmV" playsinline preload="none" poster="film-poster.jpg" aria-label="فيديو مدرستنا أثر يصنع"></video>
   <button class="fplay" id="filmP" type="button"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>شاهد الفيديو</span></button></div>
- <p class="cr">الموسيقى: <bdi>Hymn to the Dawn – Scott Buckley (CC BY 4.0)</bdi></p>
  <div class="doors" id="doors" role="group" aria-label="أقسام المنصة"></div>
 </div></section>
 <script>
@@ -227,15 +220,18 @@ main{position:relative;isolation:isolate}
 
 <style>
 footer{background:linear-gradient(135deg,#2e0f4f,#4a1f73 55%,#7b3fa3);color:#dbe1ff;padding:30px 0;font-size:14.5px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 footer b{color:#fff}
-footer .cr{flex-basis:100%;font-size:12.5px;color:#d9c8ee}footer .cr a{color:#fff}
+.sg{display:flex;justify-content:center;gap:18px 90px;flex-wrap:wrap;text-align:center;padding-bottom:22px;margin-bottom:20px;border-bottom:1px solid #ffffff2b}
+.sg span{display:block;color:#ffd88a;font:700 16px/1.7 "Noto Kufi Arabic",sans-serif}.sg b{font:700 19px/1.7 "Noto Kufi Arabic",sans-serif}
+.fb{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.fb img{height:44px;width:auto}.fb p{margin:0;flex:1 1 220px;line-height:1.7}.fb a{color:#cdb8e4;font-size:12.5px;text-decoration:none;padding:12px 4px}
 </style>
 <footer>
  <div class="wrap">
-  <img src="moe.png" alt="شعار وزارة التعليم" style="height:44px;width:auto"><span><b>من الفكرة إلى الأثر</b> · المبادرات النوعية للفصل الدراسي الأول 1448هـ</span>
-  <span>إعداد ومتابعة: وكيلة الشؤون التعليمية جميلة أحمد مسعود الفيفي · مديرة المدرسة: فاطمة علي مهدي</span>
-  <span class="cr">الموسيقى: <span dir="ltr">‘Hymn to the Dawn’ (adapted) &amp; ‘Childhood’ by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au" target="_blank" rel="noopener">www.scottbuckley.com.au</a></span> (مع ضبط مستوى الصوت وتلاشٍ لطيف في البداية والنهاية)</span>
+  <div class="sg">
+   <div><span>مديرة المدرسة</span><b>فاطمة علي مهدي</b></div>
+   <div><span>إعداد: وكيلة الشؤون التعليمية</span><b>جميلة أحمد مسعود الفيفي</b></div>
+  </div>
+  <div class="fb"><img src="moe.png" alt="شعار وزارة التعليم"><p><b>من الفكرة إلى الأثر</b><br>الابتدائية التاسعة والمتوسطة الخامسة وثانوية العنود بنت عبدالعزيز · 1448هـ · <a href="credits.html">الحقوق</a></p></div>
  </div>
 </footer>
 
@@ -502,7 +498,7 @@ const I=[
   x:'طالبات أعددن مشاريعهن العلمية ورفعنها، وأخريات بادرن بالتسجيل في الأولمبياد.',m:[['5','رفعن مشاريعهن']]},
  {k:'saif',s:'aw',th:'th-aw-saif.jpg',ps:['aw-saif.jpg'],np:1,t:'مسابقة الأمن والابتكار العالمية «سيف»',w:'مشاركة طالباتنا خارج المدرسة',g:'',d:'',
   x:'ست طالبات رفعن مشاريعهن في مسابقة عالمية تجمع الابتكار والأمن والسلامة.',m:[['6','طالبات']]},
- {k:'quran',s:'aw',th:'th-aw-quran.jpg',ps:['aw-quran.jpg'],np:1,t:'مسابقة القرآن الكريم',w:'المتوسطة الخامسة بجازان',g:'',d:'',
+ {k:'quran',s:'aw',th:'th-aw-quran.jpg',ps:['aw-quran.jpg','aw-quran-r.jpg'],np:2,t:'مسابقة القرآن الكريم',w:'المتوسطة الخامسة بجازان',g:'',d:'',
   x:'طالبتان مرشّحتان للاختبار الحضوري على مستوى المنطقة: في فرع حفظ عشرة أجزاء، وفرع حفظ جزء النبأ.',m:[['2','مرشّحتان']]},
  {k:'volunteer',s:'aw',th:'th-aw-volunteer.jpg',ps:['aw-volunteer.jpg'],np:1,t:'العمل التطوعي',w:'نغرس العطاء... ونحقق أثرًا',g:'',d:'',
   x:'فرص تطوعية شارك فيها متطوعون ومتطوعات، وأثمرت آلاف الساعات في خدمة المجتمع.',m:[['5445','ساعة تطوعية'],['155','متطوعًا ومتطوعة'],['13','فرصة تطوعية']]},
@@ -526,6 +522,7 @@ const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const XT=['pt','aw'],ex=i=>XT.includes(i.s),IN=I.filter(i=>!ex(i)),SN=S.filter(s=>!XT.includes(s.id));
+const pic=i=>i.s==='aw'&&(i.ps.length===1||i.k==='culture');
 const pcnt=n=>n===1?'شراكة واحدة':n===2?'شراكتان':n<11?n+' شراكات':n+' شراكة',acnt=n=>n===1?'منجز واحد':n===2?'منجزان':n<11?n+' منجزات':n+' منجزًا',pan=n=>n===1?'لوحة مصورة':n===2?'لوحتان':n+' لوحات';
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
 const framed=(()=>{try{return self!==top}catch(e){return true}})();
@@ -553,7 +550,7 @@ function list(){
   if(cur!=='all'&&cur!==s.id&&!(cur==='in'&&isIn(s.id)))continue;
   const L=I.filter(i=>i.s===s.id&&hit(i)); if(!L.length)continue;
   h+=`<section class="sec" id="s-${s.id}" style="--sc:var(${s.c})"><div class="sh"><h2><span class="ic">${svg(s.id)}</span>${esc(s.n)}</h2><span>${s.id==='pt'?pcnt(L.length):s.id==='aw'?acnt(L.length):cnt(L.length)}</span></div><p class="sd">${esc(s.d)}</p><div class="grid">`+
-   L.map(i=>`<button type="button" class="card${ex(i)?' ph':''}" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}>${i.th?`<img class="thb" src="${i.th}" alt="" loading="lazy" decoding="async" width="720" height="405">`:`<span class="lbl">${esc(s.n)}</span>`}<h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p>${ex(i)&&!i.m.length?'':`<div class="nums">`}${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}${ex(i)&&!i.m.length?'':'</div>'}<div class="cf"><span>${ex(i)?pan(i.ps.length):(i.np===2?'صفحتان':i.np+' صفحات')+' من التقرير'}${i.vids?' · مقطعان مرئيان':(i.v||i.vf||i.e)?' · مقطع مرئي':''}</span><b>${i.s==='pt'?'فتح الشراكة':i.s==='aw'?'فتح المنجز':'فتح المبادرة'} ←</b></div></button>`).join('')+`</div></section>`;
+   L.map(i=>`<button type="button" class="card${ex(i)?' ph':''}" data-k="${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}>${i.th?`<img class="thb" src="${i.th}" alt="" loading="lazy" decoding="async" width="720" height="405">`:`<span class="lbl">${esc(s.n)}</span>`}<h3>${esc(i.t)}</h3><div class="t">${esc(i.w)}</div><p>${esc(i.x)}</p>${ex(i)&&!i.m.length?'':`<div class="nums">`}${i.m.slice(0,2).map(([n,l])=>`<div><b>${esc(num(n))}</b><span>${esc(l)}</span></div>`).join('')}${ex(i)&&!i.m.length?'':'</div>'}${pic(i)?'':`<div class="cf"><span>${ex(i)?pan(i.ps.length):(i.np===2?'صفحتان':i.np+' صفحات')+' من التقرير'}${i.vids?' · مقطعان مرئيان':(i.v||i.vf||i.e)?' · مقطع مرئي':''}</span><b>${i.s==='pt'?'فتح الشراكة':i.s==='aw'?'فتح المنجز':'فتح المبادرة'} ←</b></div>`}</button>`).join('')+`</div></section>`;
  }
  $('list').innerHTML=h||'<p class="none">لا توجد نتيجة بهذا الاسم. جرّبي كلمة أخرى.</p>';
 }
@@ -598,7 +595,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)g
 $('doors').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goTo(b.dataset.s)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;chips();list();toList()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim();list()});
-$('list').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.k,true)});
+$('list').addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;const i=I.find(x=>x.k===c.dataset.k);if(pic(i)){pages=i.ps;zoom(0)}else open(i.k,true)});
 $('dv').addEventListener('click',e=>{const t=e.target.closest('[data-vs]');if(t){const v=$('vd');for(const x of t.parentNode.children)x.setAttribute('aria-selected',x===t);v.poster=''+t.dataset.vs+'.jpg';v.src=''+t.dataset.vs+'.mp4';v.play().catch(()=>{});return}const z=e.target.closest('[data-z]');if(z)return zoom(+z.dataset.z);const b=e.target.closest('[data-k]');if(b)open(b.dataset.k,true)});
 $('back').addEventListener('click',()=>close());
 $('zc').addEventListener('click',unzoom);$('zp').addEventListener('click',()=>zoom(zi-1));$('zn').addEventListener('click',()=>zoom(zi+1));
