@@ -158,8 +158,8 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
 <script>
 {
 const v=document.getElementById('filmV'),p=document.getElementById('filmP'),c=navigator.connection||{};
-p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd3.mp4':'film3.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
-v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film3.mp4';v.play().catch(()=>{})}});
+p.addEventListener('click',()=>{if(!v.src)v.src=(innerWidth>900&&!c.saveData&&!/2g|3g/.test(c.effectiveType||'')&&v.canPlayType('video/mp4; codecs="av01.0.08M.08, mp4a.40.2"')==='probably')?'film-hd4.mp4':'film4.mp4';v.controls=true;p.hidden=true;v.play().catch(()=>{})});
+v.addEventListener('error',()=>{if(/film-hd/.test(v.src)){v.src='film4.mp4';v.play().catch(()=>{})}});
 v.addEventListener('ended',()=>{try{if(document.fullscreenElement)document.exitFullscreen();else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}catch(e){}
  setTimeout(()=>document.getElementById('doors').scrollIntoView({behavior:'smooth',block:'center'}),500)});
 }
@@ -501,7 +501,7 @@ const I=[
   x:'شهادات وهدايا لمتفوقات الرياضيات في ثانوية العنود، ومتفوقات الصف الخامس.',m:[]},
  {k:'promo',s:'aw',gr:2,th:'th-aw-promo.jpg',ps:['aw-promo.jpg'],np:1,t:'دعم الحصول على الرخصة المهنية',w:'ترقيات معلمات المدرسة',g:'',d:'',
   x:'ترقيات معلماتنا في الرتب المهنية: من متقدم إلى خبير، ومن ممارس إلى متقدم.',m:[]},
- {k:'culture',s:'aw',gr:2,th:'th-aw-culture-1.jpg',ps:['aw-culture-1.jpg'],np:1,t:'الثقافة المؤسسية',w:'بيئة تُرحّب وتُقدّر',g:'',d:'',
+ {k:'culture',s:'aw',gr:2,th:'th-aw-culture-1.jpg',ps:['aw-culture-1.jpg','aw-culture-2.jpg'],np:1,t:'الثقافة المؤسسية',w:'بيئة تُرحّب وتُقدّر',g:'',d:'',
   x:'فنجان ترحيب بالمعلمات الجديدات، وترحيب بمعلمة اللغة الصينية، واحتفاء بيوم المعلم ويوم الإداري.',m:[]}
 ];
 const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
