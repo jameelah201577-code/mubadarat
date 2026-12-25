@@ -121,7 +121,7 @@ document.getElementById('introSkip').addEventListener('click',()=>done(false));
    <p class="hint">ابدأ من قلب الشجرة، ثم اقطف ثمارها</p>
   </div>
  </div>
- <div id="grove"><button type="button" class="heart" id="hplay" aria-label="ابدأ من هنا: شاهد فيديو المدرسة"><i class="ry"></i><i class="rg"></i><i class="rg r2"></i><span class="pc"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg></span><span class="lb"><b>ابدأ من هنا</b><small>شاهد فيديو المدرسة</small></span></button><div id="fruits" role="group" aria-label="منجزات المدرسة"></div></div>
+ <div id="grove"><button type="button" class="heart" id="hplay" aria-label="ابدأ هنا: شاهد فيديو المدرسة"><i class="ry"></i><i class="rg"></i><i class="rg r2"></i><span class="pc"><span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l13-7.500z"/></svg><b>ابدأ هنا</b></span></span></button><div id="fruits" role="group" aria-label="منجزات المدرسة"></div></div>
 </header>
 
 <style>
@@ -188,12 +188,11 @@ body:not([data-v=home]) .hero,body:not([data-v=home]) .film{display:none}
 .heart .ry{inset:-42%;background:repeating-conic-gradient(#ffeebb66 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 45%,transparent 70%);mask:radial-gradient(circle,#000 45%,transparent 70%);animation:rays 40s linear infinite}
 .heart .rg{inset:0;border:5px solid #ffe9a8;animation:hring 2.600s ease-out infinite}.heart .r2{animation-delay:1.300s}@keyframes hring{from{opacity:.95}to{transform:scale(1.42);opacity:0}}
 .heart .pc{position:absolute;inset:0;border-radius:50%;border:7px solid #ffe3a0;display:grid;place-items:center;color:#5e2a8c;background:linear-gradient(#4a1f7833,#2e0f4f88),url(film-poster.jpg) 50% 50%/cover;box-shadow:0 0 0 3px #c98a25,0 0 70px 14px #ffe08acc,0 20px 44px #1c0a3899;transition:transform .2s}
-.heart .pc svg{width:36%;height:36%;box-sizing:border-box;padding:7%;padding-inline-start:5%;border-radius:50%;background:linear-gradient(140deg,#fff6d6,#ffc95f);box-shadow:0 8px 22px #1c0a3899;animation:beat 1.500s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.13)}}
-.heart .lb{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);white-space:nowrap;padding:7px 28px 9px;border-radius:99px;background:linear-gradient(140deg,#ffefbd,#ffc35e);color:#3b1652;box-shadow:0 10px 26px #1c0a38aa;text-align:center}
-.heart b{display:block;font:800 23px/1.450 "Noto Kufi Arabic",sans-serif}.heart small{display:block;font-size:15.500px;font-weight:700;line-height:1.300}
+.heart .go{width:56%;height:56%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#3b1652;background:linear-gradient(140deg,#fff6d6,#ffc95f);box-shadow:0 8px 22px #1c0a3899;animation:beat 1.500s ease-in-out infinite}@keyframes beat{50%{transform:scale(1.1);box-shadow:0 0 0 9px #ffe9a866,0 0 34px 8px #ffe08a}}
+.heart .go svg{width:32%;height:32%;margin-inline-start:0;color:#5e2a8c}.heart b{display:block;font:800 calc(var(--d)*.094)/1.500 "Noto Kufi Arabic",sans-serif;white-space:nowrap}
 .heart:hover .pc{transform:scale(1.03)}.heart:focus-visible{outline:5px solid #fff;outline-offset:8px}
 .fr{transition:filter 1s,opacity 1s}#grove:not(.lit) .fr{filter:brightness(.9) saturate(.95);opacity:.94}#grove:not(.lit) .fr:hover{filter:none;opacity:1}
-@media(prefers-reduced-motion:reduce){.heart i,.heart svg{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.heart i,.heart .go{animation:none!important}}
 .film{position:fixed;inset:0;z-index:80;padding:16px;display:grid;place-items:center;overflow:auto;background:radial-gradient(circle at 50% 40%,#5a2789f2,#1c0a38fa);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 body.filming{overflow:hidden}body.filming .film{opacity:1;visibility:visible}
 .film .wrap{width:min(1120px,100%,calc((100svh - 200px)*1.7778));padding:0}.film h2{font-size:clamp(22px,3.4vw,34px)!important;margin-bottom:14px}
@@ -205,7 +204,7 @@ body.filming{overflow:hidden}body.filming .film{opacity:1;visibility:visible}
 .fr svg{position:absolute;top:-22px;left:50%;width:56px;margin-left:-28px;overflow:visible}
 .fr b{font:800 34px/1.15 "Noto Kufi Arabic",sans-serif}.fr span{font-size:14.5px;font-weight:700;line-height:1.3;max-width:88px;text-align:center}
 .fr:hover{filter:brightness(1.08) saturate(1.1)}.fr:focus-visible{outline:4px solid #fff;outline-offset:3px}
-@media(max-width:899px){.hero{min-height:0;padding-bottom:0}.hero .top{padding-bottom:10px}.ht{width:auto;text-align:center;padding-top:16px}.ht h1{font-size:clamp(28px,8.5vw,52px)!important;white-space:nowrap}.ht h1 em{display:inline}.ht .lead{margin:6px auto 0;font-size:17px;line-height:1.6}.ht .hint{margin-top:9px;font-size:14px}.heart{--d:158px}.heart .pc{border-width:5px}.heart .lb{padding:5px 18px 6px;bottom:-22px}.heart b{font-size:18px}.heart small{font-size:13px}
+@media(max-width:899px){.hero{min-height:0;padding-bottom:0}.hero .top{padding-bottom:10px}.ht{width:auto;text-align:center;padding-top:16px}.ht h1{font-size:clamp(28px,8.5vw,52px)!important;white-space:nowrap}.ht h1 em{display:inline}.ht .lead{margin:6px auto 0;font-size:17px;line-height:1.6}.ht .hint{margin-top:9px;font-size:14px}.heart{--d:158px}.heart .pc{border-width:5px}.heart .go{width:60%;height:60%}.heart b{font-size:16px}
  #grove{position:relative;top:auto;bottom:auto;width:100%;max-width:560px;margin:46px auto 0;height:clamp(490px,64svh,590px)}
  .fr{width:94px;height:94px;padding-top:7px}.fr b{font-size:26px}.fr span{font-size:12px;max-width:74px}.fr svg{width:46px;margin-left:-23px;top:-18px}}
 </style>
@@ -273,6 +272,7 @@ main{position:relative;isolation:isolate;min-height:70vh}
 <style>
 footer{background:linear-gradient(135deg,#2e0f4f,#4a1f73 55%,#7b3fa3);color:#dbe1ff;padding:30px 0;font-size:14.5px}
 footer b{color:#fff}
+footer .sg div:nth-child(2) b{font-size:14.5px!important;font-weight:600}footer .sg div:nth-child(2) span{font-size:13px!important}
 .sg{display:flex;justify-content:center;gap:18px 90px;flex-wrap:wrap;text-align:center;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid #ffffff2b}
 .sg span{display:block;color:#ffd88a;font:700 16px/1.7 "Noto Kufi Arabic",sans-serif}.sg b{font:700 19px/1.7 "Noto Kufi Arabic",sans-serif}
 .fb{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.fb img{height:44px;width:auto}@media(max-width:700px){.fb{padding-inline-end:58px;gap:12px}.fb img{height:34px}.fb p{flex:1 1 0;font-size:13px}}.fb p{margin:0;flex:1 1 220px;line-height:1.7}.fb a{color:#cdb8e4;font-size:12px;text-decoration:none;padding:0 6px}
