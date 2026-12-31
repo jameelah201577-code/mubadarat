@@ -203,10 +203,11 @@ body.filming{overflow:hidden}body.filming .film{opacity:1;visibility:visible}
 .fr.f2{background:radial-gradient(circle at 34% 28%,#fffdf0 0,#efe0ff 34%,#cda4f0 78%,#a877d6);box-shadow:inset -10px -14px 26px #6a3fa077,inset 8px 10px 18px #ffffffaa,0 14px 28px #1c0a3877,0 0 34px #d9b8ff66}
 .fr svg{position:absolute;top:-22px;left:50%;width:56px;margin-left:-28px;overflow:visible}
 .fr b{font:800 34px/1.15 "Noto Kufi Arabic",sans-serif}.fr span{font-size:14.5px;font-weight:700;line-height:1.3;max-width:88px;text-align:center}
+.fr.lg{padding:2px 4px 0}.fr.lg b{font-size:31px;line-height:1.1}.fr.lg span{font-size:14px;line-height:1.22;max-width:100px}
 .fr:hover{filter:brightness(1.08) saturate(1.1)}.fr:focus-visible{outline:4px solid #fff;outline-offset:3px}
 @media(max-width:899px){.hero{min-height:0;padding-bottom:0}.hero .top{padding-bottom:10px}.ht{width:auto;text-align:center;padding-top:16px}.ht h1{font-size:clamp(28px,8.5vw,52px)!important;white-space:nowrap}.ht h1 em{display:inline}.ht .lead{margin:6px auto 0;font-size:17px;line-height:1.6}.ht .hint{margin-top:9px;font-size:14px}.heart{--d:158px}.heart .pc{border-width:5px}.heart .go{width:60%;height:60%}.heart b{font-size:16px}
  #grove{position:relative;top:auto;bottom:auto;width:100%;max-width:560px;margin:46px auto 0;height:clamp(490px,64svh,590px)}
- .fr{width:94px;height:94px;padding-top:7px}.fr b{font-size:26px}.fr span{font-size:12px;max-width:74px}.fr svg{width:46px;margin-left:-23px;top:-18px}}
+ .fr{width:94px;height:94px;padding-top:7px}.fr b{font-size:26px}.fr span{font-size:12px;max-width:74px}.fr svg{width:46px;margin-left:-23px;top:-18px}.fr.lg b{font-size:24px}.fr.lg span{font-size:11.5px;max-width:82px}}
 </style>
 <nav class="bar" id="bar" aria-label="القسم">
  <div class="wrap">
@@ -239,6 +240,12 @@ main{position:relative;isolation:isolate;min-height:70vh}
 .ci .sr{border:1px solid var(--line);border-radius:12px;background:#fff}.ci .sr img{scroll-margin-top:150px;aspect-ratio:1240/1754;object-fit:contain;cursor:zoom-in}
 .ci.xl{grid-template-columns:minmax(0,1fr)}.ci.xl .sr img{cursor:zoom-out}.ci.xl .cr1{max-width:1000px;width:100%;margin:auto}
 @media(max-width:860px){.ci .meta{gap:6px}.ci .meta div{display:flex;gap:10px;padding:8px 12px}.ci .meta span{flex:0 0 92px;padding-top:2px}.ci .big{grid-template-columns:repeat(2,minmax(0,1fr))}.card.ci{grid-template-columns:minmax(0,1fr);padding:16px;gap:18px;margin-inline:-12px}}
+.bdg{display:flex;align-items:center;gap:14px;padding:10px;border-radius:16px;border:1px solid #ffd88a;background:linear-gradient(120deg,#ffd88a2e,#ffd88a0d)}.bdg img{border-radius:12px;flex:none;object-fit:cover}.bdg b{display:block;color:#ffe3a6;font:800 18px/1.5 "Noto Kufi Arabic",sans-serif}.bdg span{font-size:14.5px}
+.flow{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:10px 34px;margin:20px 0 0;padding:0}.flow li{position:relative;padding:7px 20px;border-radius:99px;background:linear-gradient(#ffe7a0,#f3bd55);color:#3b1652;font:800 16px/1.7 "Noto Kufi Arabic",sans-serif}.flow li+li::before{content:"←";position:absolute;right:-27px;color:#ffd88a}
+@media(max-width:520px){.flow{gap:8px 20px}.flow li{padding:5px 11px;font-size:14px}.flow li+li::before{right:-18px}}
+.pg{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px}.pg:has(>:only-child){max-width:620px;margin-inline:auto}
+.pr{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 18px;border-radius:20px;background:linear-gradient(150deg,#ffffff1c,#ffffff0a);border:1px solid #ffd88a4d}.pr .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe7a0,#f3bd55);color:#3b1652}.pr .ic svg{width:28px;height:28px}.pr h3{color:#ffe3a6;font-size:20px}.pr p{margin:0;font-size:16px;color:#fff}.pn{margin-top:auto;padding-top:8px}.pn b{display:block;font:800 26px/1.4 "Noto Kufi Arabic",sans-serif;color:#ffd88a}.pn span{font-size:14.5px}
+.gp>.card:last-child:nth-child(odd){grid-column:1/-1;width:100%;max-width:607px;margin-inline:auto}
 .grid.gp{gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}
 .card.pc{cursor:default}.card.pc:hover{transform:none}.card.ph.pc p{display:block;-webkit-line-clamp:none;overflow:visible}.card.pc>.st{margin:0!important}
 .st{position:relative}.sr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-bottom:3px solid #ffd88a;outline-offset:-3px}.sr::-webkit-scrollbar{display:none}.sr img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;scroll-snap-align:start;display:block}
@@ -402,7 +409,7 @@ function growTree(FR,go){
  const H=document.getElementById('hero'),cv=document.getElementById('tree'),G=document.getElementById('grove'),box=document.getElementById('fruits'),x=cv.getContext('2d');
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,T=6.283;
  let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ez=t=>1-Math.pow(1-cl(t),3),back=t=>{t=cl(t);return 1+2.2*Math.pow(t-1,3)+1.2*Math.pow(t-1,2)};
- box.innerHTML=FR.map((f,i)=>`<button type="button" class="fr f${i%3}" data-h="${f.h}" aria-label="${f.a} ${f.l}"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 30C30 18 30 10 33 2" stroke="#6b3f2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M31 18C18 20 8 14 5 4c14-2 24 4 26 14Z" fill="#7fd6a4"/><path d="M32 16c10 1 19-4 23-13-12-2-21 3-23 13Z" fill="#4fb98a"/></svg><b>${f.a}</b><span>${f.l}</span></button>`).join('');
+ box.innerHTML=FR.map((f,i)=>`<button type="button" class="fr f${i%3}${f.l.length>16?' lg':''}" data-h="${f.h}" aria-label="${f.a} ${f.l}"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M30 30C30 18 30 10 33 2" stroke="#6b3f2a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M31 18C18 20 8 14 5 4c14-2 24 4 26 14Z" fill="#7fd6a4"/><path d="M32 16c10 1 19-4 23-13-12-2-21 3-23 13Z" fill="#4fb98a"/></svg><b>${f.a}</b><span>${f.l}</span></button>`).join('');
  const B=[...box.children];
  // ألوان الأوراق والأزهار
  const sprite=(c1,c2,fl)=>{const c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d');g.translate(24,24);
@@ -416,7 +423,7 @@ function growTree(FR,go){
   W=r.width;h=r.height;cv.width=W*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0);seed=11;mob=W<900;
   const gx=g.left-r.left,gy=g.top-r.top,gw=g.width,gh=g.height;sc=Math.min(gw/760,gh/700);sc=cl(sc,.62,1.25);
   bx=gx+gw/2;by=h-(mob?64:74);
-  const P=mob?[[72,7],[28,7],[85,33],[15,33],[81,60],[19,60]]:[[69,10],[31,10],[89,34],[11,34],[78,60],[22,60]];
+  const P=mob?[[72,7],[28,7],[85,33],[15,33],[83,60],[17,60],[50,75]]:[[69,10],[31,10],[89,34],[11,34],[80,61],[20,61],[50,81]];
   limbs=[];leaves=[];twigs=[];
   const hb=document.getElementById('hplay');HT.x=bx;HT.y=gy+gh*(mob?.34:.36);HT.r=hb.offsetWidth/2;hb.style.left=gw/2+'px';hb.style.top=HT.y-gy+'px';HT.l=[bx,by,bx+3,by-gh*.2,bx-4,HT.y+HT.r+gh*.1,bx,HT.y+HT.r*.6];
   FR.forEach((f,i)=>{const px=gx+gw*P[i][0]/100,py=gy+gh*P[i][1]/100;f.x=px;f.y=py;B[i].style.left=px-gx+'px';B[i].style.top=py-gy+'px';
@@ -502,7 +509,9 @@ const S=[
  {id:'ni',n:'الهوية الوطنية والقيم',c:'--c-ni',d:'اعتزاز بالوطن ودعم لجنوده المرابطين، وقيم النزاهة والأمانة تمارسها الطالبات بأعمالهن.'},
  {id:'lr',n:'حقوق المتعلمين',c:'--c-lr',d:'بيئة مدرسية آمنة مطمئنة تحفظ حق الطالبة في الأمان النفسي والتعبير عن مشاعرها، بشراكة الأسرة.'},
  {id:'pt',n:'شراكات وأثر مجتمعي',c:'--c-pt',d:'شراكات المدرسة مع المجتمع، تنفذها منسوبات المدرسة وطالباتها، وتترك أثرًا يتجاوز أسوارها.'},
- {id:'aw',n:'أوسمة وتميّز',c:'--c-aw',d:'أوسمة المدرسة ومنجزات طالباتها في الموهبة والمسابقات، وتكريم منسوباتها وترقياتهن.'}
+ {id:'aw',n:'أوسمة وتميّز',c:'--c-aw',d:'أوسمة المدرسة ومنجزات طالباتها في الموهبة والمسابقات، وتكريم منسوباتها وترقياتهن.'},
+ {id:'op',n:'منجزات الخطة التشغيلية',c:'--c-lo',d:''},
+ {id:'cu',n:'منجزات الثقافة المؤسسية',c:'--c-aw',d:'مناسبات وبرامج أحيتها المدرسة طوال الفصل، لتبقى القيم والوعي والتقدير جزءًا من يومنا المدرسي.'}
 ];
 const I=[
  {k:'timss',s:'lo',f:'timss',np:5,t:'رحلتي إلى التميز في TIMSS الرياضيات 2027',w:'نسيم محمد الشريف',g:'طالبات الصف الثاني المتوسط',d:'الفصل الدراسي الأول 1448هـ، وتستمر حتى مارس 2027م',
@@ -550,7 +559,7 @@ const I=[
  {k:'istihqaq',s:'pd',cl:'#17775c',f:'istihqaq',np:3,t:'منصة «استحقاق» للتدرب على اختبار الرخصة المهنية (التربوي العام)',w:'جميلة أحمد مسعود الفيفي',g:'المعلمون والمعلمات، بدءًا بمنسوبات المدرسة',d:'من الفصل الدراسي الأول 1448هـ وطوال العام',
   x:'منصة مجانية تعمل من الجوال والحاسب، فيها أسئلة مصنفة على معايير الرخصة المهنية بتغذية راجعة فورية، واختبار تجريبي شامل، وصفحة «أخطائي»، جاءت استجابة لقلة الحاصلات على الرخصة.',
   m:[['1,547','سؤالًا تدريبيًا'],['82','اختبارًا قصيرًا'],['539','زيارة للمنصة'],['80','مرة أداء للاختبارات']],
-  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',au:['istihqaq-use','شرح منصة «استحقاق»'],vids:[['istihqaq-build','كيف بُنيت المنصة؟']],
+  o:'أرقام الزيارات من لوحة إحصائيات المنصة بتاريخ 12 رجب 1448هـ.',bd:['ataa-s.jpg','حاصلة على درع «عطاء وطن»','ملتقى اليوم العالمي للتطوع 2026م بتعليم جازان'],au:['istihqaq-use','شرح منصة «استحقاق»'],vids:[['istihqaq-build','كيف بُنيت المنصة؟']],
   l:[['فتح منصة «استحقاق»','https://estehqaq.pages.dev/']]},
  {k:'safirat',s:'pd',f:'safirat',np:2,t:'سفيرات التقنية: وعي وتمكين رقمي',w:'منى عويض الثمالي',g:'طالبات المراحل الثلاث',d:'الفصل الدراسي الأول 1448هـ',
   x:'ورش رقمية عن بُعد تقدمها المعلمة وطالبات متميزات لزميلاتهن: كانفا وأدوات التصميم، وتحرير الفيديو، وتوليد الأصوات، وتطبيقات الذكاء الاصطناعي.',
@@ -595,9 +604,11 @@ const I=[
   x:'مبادرة نفّذتها المعلمات والطالبات بمشاركة التوجيه الطلابي في شوال 1447هـ: ألعاب وفقرات أدخلت السرور على الأطفال، ونمّت روح العطاء.',m:[]},
  {k:'oboor',s:'pt',th:'th-pt-oboor.jpg',ps:['pt-oboor.jpg'],np:1,t:'مركز عبور للرعاية النهارية',w:'نفّذته المدرسة',g:'',d:'',
   x:'زيارة ميدانية وبرنامج تربوي نفّذه التوجيه الطلابي في شوال 1447هـ.',m:[]},
- {k:'wisam',s:'aw',th:'th-aw-wisam.jpg',ps:['aw-wisam.jpg'],np:1,t:'وسام التميّز',w:'مسابقة «أقرأ» – 1447هـ',g:'',d:'',
+ {k:'ataa',s:'aw',gr:0,th:'th-aw-ataa.jpg',ps:['aw-ataa.jpg'],np:1,t:'درع «عطاء وطن»',w:'ملتقى اليوم العالمي للتطوع 2026م',g:'',d:'',
+  x:'درع من المسؤولية المجتمعية والعمل التطوعي بالإدارة العامة للتعليم بمنطقة جازان، تكريمًا لمبادرة منصة «استحقاق» التي عُرضت ضمن المبادرات التطوعية المتميزة.',m:[]},
+ {k:'wisam',s:'aw',gr:0,th:'th-aw-wisam.jpg',ps:['aw-wisam.jpg'],np:1,t:'وسام التميّز',w:'مسابقة «أقرأ» – 1447هـ',g:'',d:'',
   x:'شكر وتقدير من الإدارة العامة للتعليم بمنطقة جازان لمنسوبات المدرسة على مشاركتهن الفاعلة والمتميزة، وحصولهن على وسام التميّز.',m:[]},
- {k:'bronze',s:'aw',th:'th-aw-bronze.jpg',ps:['aw-bronze.jpg'],np:1,t:'وسام التميّز البرونزي',w:'مسابقة «أقرأ» – 2026م',g:'',d:'',
+ {k:'bronze',s:'aw',gr:0,th:'th-aw-bronze.jpg',ps:['aw-bronze.jpg'],np:1,t:'وسام التميّز البرونزي',w:'مسابقة «أقرأ» – 2026م',g:'',d:'',
   x:'الوسام البرونزي في عدد المسجّلين في المسابقة، من قسم النشاط الطلابي بالإدارة العامة للتعليم بمنطقة جازان.',m:[]},
  {k:'medals',s:'aw',th:'th-aw-medals.jpg',ps:['aw-medals.jpg'],np:1,t:'ميداليات طالباتنا',w:'مسابقة بيبراس',g:'',d:'',
   x:'خمس ميداليات لطالبات المدرسة: ذهبية وفضيتان وبرونزيتان في مسابقة بيبراس، ومكرّمات في أولمبياد نسمو.',m:[['5','ميداليات'],['3','مكرّمات في نسمو']]},
@@ -612,15 +623,29 @@ const I=[
  {k:'quran',s:'aw',th:'th-aw-quran-r.jpg',ps:['aw-quran-r.jpg'],np:1,t:'مسابقة القرآن الكريم',w:'المتوسطة الخامسة بجازان',g:'',d:'',
   x:'طالبتان مرشّحتان للاختبار الحضوري على مستوى المنطقة: في فرع حفظ عشرة أجزاء، وفرع حفظ جزء النبأ.',m:[['2','مرشّحتان']]},
  {k:'volunteer',s:'aw',gr:2,th:'th-aw-volunteer.jpg',ps:['aw-volunteer.jpg'],np:1,t:'العمل التطوعي',w:'نغرس العطاء... ونحقق أثرًا',g:'',d:'',
-  x:'فرص تطوعية شارك فيها متطوعون ومتطوعات، وأثمرت آلاف الساعات في خدمة المجتمع.',m:[['5445','ساعة تطوعية'],['155','متطوعًا ومتطوعة'],['13','فرصة تطوعية']]},
+  x:'فرص تطوعية شارك فيها متطوعون ومتطوعات، وأثمرت آلاف الساعات في خدمة المجتمع، وتُوّجت بدرع «عطاء وطن».',m:[['5445','ساعة تطوعية'],['155','متطوعًا ومتطوعة'],['13','فرصة تطوعية']]},
  {k:'takreem',s:'aw',th:'th-aw-takreem.jpg',ps:['aw-takreem.jpg'],np:1,t:'تكريم من ترعى الموهبة',w:'المعلمات والموجهات الطلابيات',g:'',d:'',
   x:'تقدير لجهود المعلمات في تدريب الطالبات لأولمبياد نسمو، وجهود الموجهات الطلابيات في التسجيل.',m:[]},
  {k:'tafawwuq',s:'aw',gr:2,th:'th-aw-tafawwuq.jpg',ps:['aw-tafawwuq.jpg'],np:1,t:'تكريم المتفوقات دراسيًا',w:'من المعلمات ورائدات الصفوف',g:'',d:'',
   x:'شهادات وهدايا لمتفوقات الرياضيات في ثانوية العنود، ومتفوقات الصف الخامس.',m:[]},
  {k:'promo',s:'aw',gr:2,th:'th-aw-promo.jpg',ps:['aw-promo.jpg'],np:1,t:'دعم الحصول على الرخصة المهنية',w:'ترقيات معلمات المدرسة',g:'',d:'',
   x:'ترقيات معلماتنا في الرتب المهنية: من متقدم إلى خبير، ومن ممارس إلى متقدم.',m:[]},
- {k:'culture',s:'aw',gr:2,th:'th-aw-culture-1.jpg',ps:['aw-culture-1.jpg','aw-culture-2.jpg'],np:1,t:'الثقافة المؤسسية',w:'بيئة تُرحّب وتُقدّر',g:'',d:'',
-  x:'فنجان ترحيب بالمعلمات الجديدات، وترحيب بمعلمة اللغة الصينية، واحتفاء بيوم المعلم ويوم الإداري.',m:[]}
+ {k:'cu-qiyam',s:'cu',th:'th-cu-qiyam-1.jpg',ps:['cu-qiyam-1.jpg','cu-qiyam-2.jpg'],np:2,t:'قيم ووطن',w:'',g:'',d:'',
+  x:'12 مناسبة وبرنامجًا تغرس الانتماء والتطوع والتسامح والنزاهة، وتعتز بالوطن واللغة العربية.',m:[]},
+ {k:'cu-siha',s:'cu',th:'th-cu-siha-1.jpg',ps:['cu-siha-1.jpg','cu-siha-2.jpg'],np:2,t:'صحة وتوعية',w:'',g:'',d:'',
+  x:'12 مناسبة صحية فعّلتها المدرسة بأركان توعوية ومطويات وعروض مرئية ومشاركات من الطالبات.',m:[]},
+ {k:'cu-taqdir',s:'cu',th:'th-cu-taqdir.jpg',ps:['cu-taqdir.jpg','aw-culture-1.jpg','aw-culture-2.jpg'],np:3,t:'تقدير واحتفاء',w:'',g:'',d:'',
+  x:'7 لفتات تقدير: يوم المدير، ويوم المعلم، ويوم الإداري، وفنجان ترحيب بالمعلمات الجديدات، والترحيب بمعلمة اللغة الصينية، وتهنئة إدارية بترقيتها، والتعريف بمزايا التعليم.',m:[]},
+ {k:'cu-ibtikar',s:'cu',th:'th-cu-ibtikar.jpg',ps:['cu-ibtikar.jpg'],np:1,t:'ابتكار وبيئة',w:'',g:'',d:'',
+  x:'4 أفكار تفتح للطالبات أبوابًا جديدة: أسبوع الفضاء، ويوم البيئة، ومختبر رقمي، وإنتاج مرئي مبتكر.',m:[]}
+];
+const CN=35; // 12 + 12 + 7 + 4
+const PL=[
+ ['نواتج التعلم','lo',[['متمكنون','تحليل دوري للنتائج، وبرامج علاجية وإثرائية في المواد الأساسية.','+3.98','نقطة في مؤشر التحصيل'],['مفاتيح التعلم','مجموعات وأنشطة تطبيقية لتنمية القراءة والمهارات العددية.','+4.68','نقطة في القراءة والمهارات العددية']]],
+ ['التعليم والتعلم','idea',[['آفاق التفكير','توظيف استراتيجيات التفكير العليا في الممارسات الصفية.','30 من 42','معلمة توظّفها في دروسها'],['تقويم يصنع تعلّم','تنويع أدوات التقويم، والاستفادة من نتائجها في تحديد احتياج كل طالبة.'],['رواد المستقبل','ورش ومشاريع وأعمال رقمية من إنتاج الطالبات.'],['جذور راسخة','مناسبات وطنية ومبادرات تطوعية تعزز الهوية والمواطنة.','701','طالبة شاركن، وهن جميع طالبات المدرسة']]],
+ ['التطوير المؤسسي','pd',[['نمو وارتقاء','لقاءات تحفيزية وبرامج تدريبية وفق الاحتياج المهني للمعلمات.'],['تمكين','ورش ترفع المهارات الوظيفية والرقمية للكادر الإداري.','10 من 10','إداريات تدرّبن']]],
+ ['البيئة المدرسية','lr',[['بيئة جاذبة وآمنة','متابعة المرافق وجاهزيتها، وتفعيل خطط الإخلاء، ومبادرات السلامة.']]],
+ ['المشاركة المجتمعية','pt',[['جودة التعليم','لقاءات وتواصل مع أولياء الأمور، وشراكات مع جهات المجتمع.']]]
 ];
 const IC={idea:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
  lo:'<path d="M3 5.5C5 4.5 8 4.5 12 6c4-1.5 7-1.5 9-.5V19c-2-1-5-1-9 .5-4-1.5-7-1.5-9-.5z"/><path d="M12 6v13.5"/>',
@@ -634,7 +659,7 @@ const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const ar=t=>String(t).replace(/(\d),(?=\d{3})/g,'$1').replace(/(\d)\.(?=\d)/g,'$1٫').replace(/(\d)%/g,'$1٪').replace(/&#?\w+;|\d/g,m=>m.length>1?m:'٠١٢٣٤٥٦٧٨٩'[m]);
 const AR=h=>h.replace(/(>)([^<]+)/g,(m,a,b)=>a+ar(b)).replace(/( (?:alt|aria-label|title)=")([^"]*)/g,(m,a,b)=>a+ar(b));
 const $=i=>document.getElementById(i),esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const XT=['pt','aw'],ex=i=>XT.includes(i.s),IN=I.filter(i=>!ex(i)),SN=S.filter(s=>!XT.includes(s.id));
+const XT=['pt','aw','op','cu'],ex=i=>XT.includes(i.s),IN=I.filter(i=>!ex(i)),SN=S.filter(s=>!XT.includes(s.id));
 const pic=i=>ex(i)&&!i.vf&&!i.v&&!i.e&&!i.vids;
 const pcnt=n=>n===1?'شراكة واحدة':n===2?'شراكتان':n<11?n+' شراكات':n+' شراكة',acnt=n=>n===1?'منجز واحد':n===2?'منجزان':n<11?n+' منجزات':n+' منجزًا',pan=n=>n===1?'لوحة مصورة':n===2?'لوحتان':n+' لوحات';
 const cnt=n=>n===1?'مبادرة واحدة':n===2?'مبادرتان':n<11?n+' مبادرات':n+' مبادرة';
@@ -644,14 +669,14 @@ let cur='in',q='',view='home';
 const SI=[[IN.length,'مبادرة'],[SN.length,'مجالات'],[IN.filter(i=>i.l&&i.l.length).length,'مبادرات بروابط تفاعلية'],[IN.reduce((a,i)=>a+i.np,0),'صفحة تقارير وشواهد']],stat=A=>A.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
 const PN=I.filter(i=>i.s==='pt').length-1; // جمعية الملك فهد شراكة واحدة ببرنامجين
 try{if(sessionStorage.getItem('lit'))$('grove').classList.add('lit')}catch(e){}
-growTree([[IN.length,'مبادرة نوعية','initiatives'],[PN,'شراكة مجتمعية','partnerships'],[5445,'ساعة تطوعية','volunteer'],[5,'ميداليات لطالباتنا','medals'],[2,'وسام تميّز','awards'],[4,'ترقيات مهنية','promo']].map(([n,l,h])=>{const f=v=>ar(v);return{n,l,h,a:f(n),fmt:f}}),h=>nav(h));
+growTree([[IN.length,'مبادرة نوعية','initiatives'],[PN,'شراكة مجتمعية','partnerships'],[5445,'ساعة تطوعية','volunteer'],[8,'أوسمة وميداليات ودروع','awards'],[10,'منجزات الخطة التشغيلية','plan'],[CN,'منجزات الثقافة المؤسسية','culture'],[4,'ترقيات مهنية','promo']].map(([n,l,h])=>{const f=v=>ar(v);return{n,l,h,a:f(n),fmt:f}}),h=>nav(h));
 const JR=`<div class="stop end"><span class="c">${svg('idea')}</span><div><b>الفكرة</b><span>من حاجة رأتها المعلمة</span></div></div>`+
  SN.map(s=>`<button type="button" class="stop" data-s="${s.id}" style="--sc:var(${s.c})"><span class="c">${svg(s.id)}</span><div><b>${esc(s.n)}</b><span>${cnt(I.filter(i=>i.s===s.id).length)}</span></div></button>`).join('')+
  `<div class="stop end"><span class="c">${svg('impact')}</span><div><b>الأثر</b><span>أرقام وشواهد موثقة</span></div></div>`;
 const isIn=id=>id==='in'||SN.some(s=>s.id===id);
-const G=[['in','المبادرات','lo',cnt(IN.length)],['pt','الشراكات','pt',pcnt(PN)],['aw','الأوسمة والتميّز','aw',acnt(I.filter(i=>i.s==='aw').length)]];
-const V={initiatives:'in',partnerships:'pt',awards:'aw'},VN={in:'initiatives',pt:'partnerships',aw:'awards'};
-const GA=[[1,'دعم المشاركة في المسابقات الوطنية والدولية','أوسمة وميداليات ومشاركات صنعتها طالباتنا، ومن خلفهن معلمات آمنّ بهن.'],[2,'التطوير المهني والثقافة المؤسسية','ندعم معلماتنا في مسيرتهن المهنية، ونحتفي بكل عطاء في مدرستنا.']];
+const G=[['in','المبادرات','lo',cnt(IN.length)],['pt','الشراكات','pt',pcnt(PN)],['aw','الأوسمة والتميّز','aw',acnt(I.filter(i=>i.s==='aw').length)],['op','منجزات الخطة التشغيلية','lo','10 برامج'],['cu','منجزات الثقافة المؤسسية','aw',acnt(CN)]];
+const V={initiatives:'in',partnerships:'pt',awards:'aw',plan:'op',culture:'cu'},VN={op:'plan',cu:'culture',in:'initiatives',pt:'partnerships',aw:'awards'};
+const GA=[[0,'أوسمة المدرسة ودروعها','تكريم رسمي تعتز به المدرسة، وثمرة عمل فريق كامل.'],[1,'دعم المشاركة في المسابقات الوطنية والدولية','ميداليات ومشاركات صنعتها طالباتنا، ومن خلفهن معلمات آمنّ بهن.'],[2,'العطاء والتطوير المهني','ندعم معلماتنا في مسيرتهن المهنية، ونحتفي بكل عطاء في مدرستنا.']];
 function chips(){
  const g=G.find(x=>x[0]===view);if(!g)return;
  $('pttl').textContent=g[1];$('pcount').textContent=ar(g[3]);
@@ -662,17 +687,20 @@ const hit=i=>!q||[i.t,i.w,i.x,i.g,sec(i.s).n].join(' ').includes(q);
 const strip=(imgs,n)=>`<div class="st"><div class="sr"${n>1?' tabindex="0"':''}>${imgs}</div>${n>1?`<div class="sc"><button type="button" class="sa" data-d="-1" aria-label="السابق">›</button><span>${Array.from({length:n},(_,j)=>`<i${j?'':' class="on"'}></i>`).join('')}</span><button type="button" class="sa" data-d="1" aria-label="التالي">‹</button></div>`:''}</div>`;
 const vid=(f,src,c,au)=>`<figure class="av"><div class="vb"><video${au?' data-auto':''} playsinline disablepictureinpicture disableremoteplayback preload="none" poster="${f}" src="${src}"></video><button type="button" class="tg" aria-label="تشغيل المقطع أو إيقافه"><i></i></button></div>${c?`<figcaption>${esc(c)}</figcaption>`:''}</figure>`;
 const cardI=(i,s=sec(i.s))=>`<article class="card ci" id="c-${i.k}"${i.cl?` style="--sc:${i.cl}"`:''}><div class="cx"><span class="lbl">${esc(s.n)}</span><h3>${esc(i.t)}</h3>
- ${i.au?`<div class="vv">${vid(i.au[0]+(i.v?'-poster':'')+'.jpg',i.au[0]+'.mp4',i.au[1],1)}</div>`:''}<div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
+ ${i.bd?`<div class="bdg"><img src="${i.bd[0]}" alt="${esc(i.bd[1])}" width="92" height="92" loading="lazy"><div><b>${esc(i.bd[1])}</b><span>${esc(i.bd[2])}</span></div></div>`:''}${i.au?`<div class="vv">${vid(i.au[0]+(i.v?'-poster':'')+'.jpg',i.au[0]+'.mp4',i.au[1],1)}</div>`:''}<div class="meta"><div><span>${i.w.includes('،')?'المنفذات':'المنفذة'}</span>${esc(i.w)}</div><div><span>الفئة المستهدفة</span>${esc(i.g)}</div><div><span>مدة التنفيذ</span>${esc(i.d)}</div></div>
  <p>${esc(i.x)}</p>${i.m.length?`<div class="big">${i.m.map(([a,b])=>`<div><b>${esc(num(a))}</b><span>${esc(b)}</span></div>`).join('')}</div>`:''}${i.o?`<p class="note">${esc(i.o)}</p>`:''}
  ${i.l?`<div class="links">${i.l.map(([a,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(a)}</a>`).join('')}</div>`:''}
  ${i.vids?`<div class="vv">${i.vids.map(([f,c])=>vid(f+'.jpg',f+'.mp4',c)).join('')}</div>`:''}${i.e?`<div class="vv"><figure>${framed?`<a class="vbtn" href="https://drive.google.com/file/d/${esc(i.e)}/view" target="_blank" rel="noopener">مشاهدة ${esc(i.ec)}</a>`:`<iframe loading="lazy" src="https://drive.google.com/file/d/${esc(i.e)}/preview" allow="fullscreen" allowfullscreen title="${esc(i.ec)}"></iframe><figcaption>${esc(i.ec)}</figcaption>`}</figure></div>`:''}</div>
  <div class="cr1">${strip(Array.from({length:i.np},(_,j)=>`<img src="${i.f}-${j+1}.jpg" alt="الصفحة ${j+1} من تقرير ${esc(i.t)}" loading="lazy" decoding="async" width="1240" height="1754">`).join(''),i.np)}</div></article>`;
-const AO=['culture','promo'];
-const cardP=i=>`<article class="card ph pc" id="c-${i.k}">${strip(i.ps.map((u,j)=>`<img src="${j?u:i.th}"${j?'':` srcset="${i.th} ${i.s==='aw'?960:720}w, ${u} 1920w" sizes="(max-width:860px) 100vw, 600px"`} alt="${esc(i.t)}" loading="lazy" decoding="async" width="1920" height="1080">`).join('')+(i.vf?`<video controls playsinline preload="none" poster="${i.vf}.jpg" src="${i.vf}-2.mp4"></video>`:''),i.ps.length+(i.vf?1:0))}<h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></article>`;
+const AO=['promo'];
+const cardP=i=>`<article class="card ph pc" id="c-${i.k}">${strip(i.ps.map((u,j)=>`<img src="${j?u:i.th}"${j?'':` srcset="${i.th} ${i.s!=='pt'?960:720}w, ${u} 1920w" sizes="(max-width:860px) 100vw, 600px"`} alt="${esc(i.t)}" loading="lazy" decoding="async" width="1920" height="1080">`).join('')+(i.vf?`<video controls playsinline preload="none" poster="${i.vf}.jpg" src="${i.vf}-2.mp4"></video>`:''),i.ps.length+(i.vf?1:0))}<h3>${esc(i.t)}</h3><p>${esc(i.x)}</p></article>`;
 function list(){
  let h='';
  if(view==='pt')h=`<p class="gd" style="margin-top:26px">${esc(sec('pt').d)}</p><div class="grid gp">${I.filter(i=>i.s==='pt').map(cardP).join('')}</div>`;
- else if(view==='aw')h=GA.map(([g,n,d])=>`<section><div class="gh"><h2>${n}</h2></div><p class="gd">${d}</p><div class="grid gp${g===2?' g2':''}">${I.filter(i=>i.s==='aw'&&(i.gr||1)===g).sort((a,b)=>AO.indexOf(b.k)-AO.indexOf(a.k)).map(cardP).join('')}</div></section>`).join('');
+ else if(view==='cu')h=`<p class="gd" style="margin-top:26px">${esc(sec('cu').d)}</p><div class="grid gp g2">${I.filter(i=>i.s==='cu').map(cardP).join('')}</div>`;
+ else if(view==='op')h=`<p class="gd" style="margin-top:26px">خطة 1448هـ في فصلها الأول: كل برنامج خُطّط له نُفّذ في موعده، وقيس أثره.</p><div class="stats ist">${stat([[10,'برامج مخططة'],[10,'نُفّذت في موعدها'],['100%','نسبة التنفيذ'],['89.6%','متوسط تحقق المستهدفات']])}</div>
+  <ol class="flow">${['خطّطنا','نفّذنا','قِسنا','حسّنّا'].map(a=>`<li>${a}</li>`).join('')}</ol>`+PL.map(([n,c,A])=>`<section><div class="gh"><h2>${n}</h2></div><div class="pg">${A.map(([t,x,a,b])=>`<article class="pr"><span class="ic">${svg(c)}</span><h3>${t}</h3><p>${x}</p>${a?`<div class="pn"><b dir="rtl">${a}</b><span>${b}</span></div>`:''}</article>`).join('')}</div></section>`).join('');
+ else if(view==='aw')h=GA.map(([g,n,d])=>`<section><div class="gh"><h2>${n}</h2></div><p class="gd">${d}</p><div class="grid gp${g!==1?' g2':''}">${I.filter(i=>i.s==='aw'&&(i.gr??1)===g).sort((a,b)=>AO.indexOf(b.k)-AO.indexOf(a.k)).map(cardP).join('')}</div></section>`).join('');
  else{
  if(cur==='in'&&!q)h=`<div class="gh"><h2>المبادرات النوعية</h2></div><p class="gd">سبع عشرة مبادرة نفذتها منسوبات المدرسة: كل واحدة بدأت فكرة، وانتهت بأثر تقيسه الأرقام وتشهد له التقارير.</p><div class="jp"><div class="journey">${JR}</div></div><div class="stats ist">${stat(SI)}</div>`;
  for(const s of SN){
